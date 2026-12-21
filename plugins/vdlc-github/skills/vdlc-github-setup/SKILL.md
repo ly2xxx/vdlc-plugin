@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-setup
-description: Check that a films content repository (default ly2xxx/yang_film_studio) is ready for the VDLC Picture Book workflow from the engine repository ly2xxx/.github-film, add what can be added (the thin caller workflow and the vdlc label), and walk the user through the steps only they can do (OLLAMA_API_KEY and optional GEMINI_API_KEY secrets, the vdlc-review environment with required reviewers, and the Actions setting that lets the workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up a new films repo", or when vdlc-github-book finds the workflow or a secret missing.
+description: Check that a films content repository (default ly2xxx/yang_film_studio) is ready for the VDLC Picture Book workflow from the engine repository ly2xxx/.vdlc-films, add what can be added (the thin caller workflow and the vdlc label), and walk the user through the steps only they can do (OLLAMA_API_KEY and optional GEMINI_API_KEY secrets, the vdlc-review environment with required reviewers, and the Actions setting that lets the workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up a new films repo", or when vdlc-github-book finds the workflow or a secret missing.
 ---
 
 # VDLC GitHub setup
@@ -11,7 +11,7 @@ ask the user only for what you can't do, and check before you change anything.
 
 Two repositories are involved:
 
-- **Engine**: `ly2xxx/.github-film` (formerly `ly2xxx/vdlc-films`). It holds the
+- **Engine**: `ly2xxx/.vdlc-films` (formerly `ly2xxx/vdlc-films`). It holds the
   `vdlc` Python package and the reusable workflow
   `.github/workflows/vdlc-github-book.yml`, plus the caller template
   `templates/vdlc-book.yml`. You never change it here.
@@ -54,9 +54,9 @@ environment required reviewers need a public repository, or a paid plan for a pr
 one. If the repository is private on a free plan, tell the user the ✋ gates won't
 pause.
 
-Engine: `gh api repos/ly2xxx/.github-film --jq .visibility`. If it is **public**, item
+Engine: `gh api repos/ly2xxx/.vdlc-films --jq .visibility`. If it is **public**, item
 8 is done. If it is **private**, the user must allow access under the engine's
-`https://github.com/ly2xxx/.github-film/settings/actions` → Access ("Accessible from
+`https://github.com/ly2xxx/.vdlc-films/settings/actions` → Access ("Accessible from
 repositories owned by the user"), and the engine checkout inside each job will still
 fail without a read token; recommend keeping the engine public.
 
@@ -74,7 +74,7 @@ the caller can still be added.
 If the caller is missing, add it from the engine's template, unchanged:
 
 ```bash
-gh api repos/ly2xxx/.github-film/contents/templates/vdlc-book.yml --jq .content > /tmp/vdlc-book.b64
+gh api repos/ly2xxx/.vdlc-films/contents/templates/vdlc-book.yml --jq .content > /tmp/vdlc-book.b64
 gh api -X PUT "repos/<repo>/contents/.github/workflows/vdlc-book.yml" \
   -f message="Add the VDLC Picture Book caller" -f branch=main \
   -f content="$(tr -d '\n' < /tmp/vdlc-book.b64)"
@@ -83,7 +83,7 @@ gh api -X PUT "repos/<repo>/contents/.github/workflows/vdlc-book.yml" \
 Writing a workflow file needs the `workflow` permission. If the PUT is refused
 (403 or 404), push the file on a new branch and open a pull request for the user to
 merge, or, if that is refused too, give the user the template link
-(`https://github.com/ly2xxx/.github-film/blob/main/templates/vdlc-book.yml`) and the
+(`https://github.com/ly2xxx/.vdlc-films/blob/main/templates/vdlc-book.yml`) and the
 path to save it at. If a caller exists but differs from the template, show the diff
 and leave it alone unless the user asks.
 

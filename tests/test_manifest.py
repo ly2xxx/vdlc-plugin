@@ -49,7 +49,7 @@ def test_every_skill_has_name_and_description():
 def test_skills_call_no_sdlc_repository():
     for skill in (PLUGIN / "skills").glob("*/SKILL.md"):
         text = skill.read_text(encoding="utf-8")
-        # ly2xxx/.github-film is the vdlc engine; ly2xxx/.github is the sdlc one.
+        # ly2xxx/.vdlc-films is the vdlc engine; ly2xxx/.github is the sdlc one.
         assert not re.search(r"ly2xxx/\.github(?![-\w])", text), f"{skill} mentions ly2xxx/.github"
         for name in ("sdlc-github", "sdlc-gateway"):
             assert name not in text, f"{skill} mentions {name}"
@@ -58,6 +58,6 @@ def test_skills_call_no_sdlc_repository():
 def test_skills_point_at_engine_and_content_repos():
     for skill in (PLUGIN / "skills").glob("*/SKILL.md"):
         text = skill.read_text(encoding="utf-8")
-        assert "ly2xxx/.github-film" in text
+        assert "ly2xxx/.vdlc-films" in text
         assert "ly2xxx/yang_film_studio" in text
         assert "vdlc-book.yml" in text

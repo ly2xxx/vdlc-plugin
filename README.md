@@ -7,7 +7,7 @@ Actions workflow with ✋ review gates.
 
 Three parts:
 
-- **Engine**: [`ly2xxx/.github-film`](https://github.com/ly2xxx/.github-film) holds
+- **Engine**: [`ly2xxx/.vdlc-films`](https://github.com/ly2xxx/.vdlc-films) holds
   the `vdlc` Python package and the reusable workflow.
 - **Content**: your films repository holds `cards/`, `films/` and a thin caller,
   `.github/workflows/vdlc-book.yml`, copied from the engine's
