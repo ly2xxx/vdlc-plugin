@@ -1,6 +1,6 @@
 {
   "name": "vdlc-github",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "displayName": "VDLC GitHub",
   "description": "Drive the VDLC Picture Book workflow in a films repository from Claude: start a run from a film folder, follow its stages and review gates, quality-check the book while the run waits (story, page layout, small text fixes, a shared character kit for the Cast page, SVG illustrations, notes for the author, a qc.md report), report the summary, the book PDF, the silent animatic and the pull request, saying plainly when a run is a free sketch draft, and apply the author's answers to the open questions. A setup skill checks the repository and walks you through the secrets, review environment and Actions setting only you can change.",
   "author": {
