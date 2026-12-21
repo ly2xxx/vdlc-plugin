@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-book
-description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.vdlc-films. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and does the quality-control step while the run waits for it, checking the story and every PDF page, fixing small text faults, drawing an SVG illustration per panel when able, and pushing book/qc.md. Then reports the summary rows, the story-named book PDF and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", "quality-check the book", or to continue a run that is waiting at a gate.
+description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.vdlc-films. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered jobs, tells the user when a ✋ review gate waits, and does the quality-control step while the run waits for it: checks the story and every PDF page, fixes small text faults, draws the film's character kit once and an SVG illustration per panel, adds notes for the author and pushes book/qc.md. Reports the book PDF, the silent animatic artifact, the open author questions and the pull request, saying plainly when the run is a sketch draft, and applies the author's answers. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", "quality-check the book", "answer the questions for 001-walter-dad", or to continue a run waiting at a gate.
 ---
 
 # VDLC GitHub book
@@ -22,7 +22,8 @@ quality-control step is the only time you write to the branch `vdlc/<film>`.
 resolve → 1 · Canvas from the sketch → ✋ Review canvas → 2 · Ollama writes the script
         → ✋ Review script → 3 · Reference sheets → ✋ Review sheets
         → 4 · Scene pictures + consistency check → 5 · Book PDF
-        → 6 · ⏸ Quality control (waits for book/qc.md from you) → 7 · ✋ Open the pull request
+        → 6 · ⏸ Quality control (waits for book/qc.md from you)
+        → 7 · Silent animatic (Ollama shot plan, ffmpeg MP4) → 8 · ✋ Open the pull request
 ```
 
 ## 0. Check the ground
@@ -100,15 +101,23 @@ gh api repos/<repo>/actions/runs/<run_id>/jobs --jq '.jobs[] | [.name, .status, 
   the `start` stage to rerun from.
 - **Sketch draft**: stage 3 reports "sketch draft: no sheet" rows and stage 4
   "sketch draft from <crop>". That is expected, not a failure.
-- **`5 · Book PDF` succeeded**: start step 4 at once. Don't wait for job 6 to
+- **`5 · Book PDF` succeeded**: its report has `ok cast "<k> of <n> cards have a
+  kit"` and any `warn card <id> kit` rows, and the job wrote
+  `films/<film>/questions.md`. Start step 4 at once. Don't wait for job 6 to
   show as running: it counts any `qc.md` committed after the book job's commit.
+- **`7 · Silent animatic`** runs after quality control: Ollama plans each panel's
+  seconds and camera move (`book/shots.json`, committed; a `warn shots … default
+  plan` row means Ollama's plan was refused and a plain hold plan was used), then
+  ffmpeg renders `book/<story-name>-animatic.mp4` as the `animatic` artifact.
+  If it fails, report its rows; job 8 still opens the pull request, without the
+  animatic line.
 
 ## 4. Quality control
 
 Job `6 · ⏸ Quality control` waits up to `VDLC_QC_MINUTES` minutes (default 60;
 its summary says "Waiting up to N minutes …") for `films/<film>/book/qc.md` on
 `vdlc/<film>`. When the file arrives, it rebuilds the book with `--force`, commits
-the result, and job 7 puts `qc.md` at the top of the pull request. If nothing
+the result, and job 8 puts `qc.md` at the top of the pull request. If nothing
 arrives, the pull request opens marked "Not quality-checked". If the summary says
 "Quality control skipped", the repository set `VDLC_QC_MINUTES=0`: skip this
 step. Pushing needs write access to the content repository; without it, tell the
@@ -130,6 +139,9 @@ user and let the wait time out.
    scene's Action and Dialogue), the cards the scenes link (`cards/characters`,
    `cards/props`, `cards/styles`), and each panel's picture,
    `book/pictures/<panel>.jpg` (in a sketch draft, the notebook sketch).
+   `book/book.json` lists the film's `cast` (characters, then props), each with
+   its kit, `cards/kit/<card-id>.svg`, or `null`; `films/<film>/questions.md`
+   holds the open author questions.
 4. **Check**:
    - layout: text overlapping, cut off or past the bottom margin; the title page;
    - story: each narration matches its picture and its scene's Action; the panels
@@ -142,9 +154,23 @@ user and let the wait time out.
    files, cards, `book/script.md`, or `book.json` and the PDF (the job rebuilds
    them). Anything bigger, such as a wrong scene order, a missing beat or a
    character who doesn't match the sketch, is a finding for the author, not a fix.
-6. **Draw illustrations, if you can.** One `book/illustrations/<panel>.svg` per
+6. **Draw the character kit, once per film, if you can.** For every `cast` entry
+   whose `kit` is `null`, draw `cards/kit/<card-id>.svg` in the content
+   repository: one full-figure drawing of the character (or the prop) on a plain
+   background, as its card's prompt text describes it (face, hair, clothes,
+   colours), in the same comic style as the illustrations. Kits are shared by
+   every film, so keep an existing kit unless its card changed or the book
+   reported a `warn card <id> kit` problem; then redraw it. The book draws each
+   good kit on a **Cast** page after the title page, labelled with the card's
+   `name`. The SVG rules of step 7 apply (allowed elements, no text, links or
+   entities, under 200 KB, loads in svglib); the book reports any problem and
+   leaves that kit off the Cast page.
+7. **Draw illustrations, if you can.** One `book/illustrations/<panel>.svg` per
    panel, drawn after looking at that panel's picture and reading its narration
    and its scene's Action. It shows the same moment as the sketch, in comic style.
+   Reuse the kit: copy each character's and prop's shapes and colours from its
+   `cards/kit/<card-id>.svg`, so they look the same on the Cast page and in
+   every panel.
    The book puts it below the sketch, with the narration in a caption box under it.
    - `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"
      viewBox="0 0 800 600">`, with a full-size background `<rect>`.
@@ -164,7 +190,23 @@ user and let the wait time out.
      Don't commit what the preview writes.
 
    If you can't draw, say so in `qc.md` and leave the pages as they are.
-7. **Write `films/<film>/book/qc.md`** in exactly this shape:
+8. **Add notes for the author**, when a finding needs the author's decision about
+   a scene (not a text fix you made). Append a block to `films/<film>/questions.md`
+   with an id of your own, no `Line:`, the scene's id (`scene:` in its front
+   matter) and its file, relative to the film folder:
+
+   ```markdown
+   ## qc-1
+
+   Scene: 3
+   File: scenes/03-the-bodyguard.md
+   Question: The sketch shows two bodyguards; should the story have two?
+   Answer:
+   Status: open
+   ```
+
+   Keep every other block as it is. The pull request counts the open questions.
+9. **Write `films/<film>/book/qc.md`** in exactly this shape:
 
    ```markdown
    # Quality control: <film>
@@ -174,6 +216,7 @@ user and let the wait time out.
    ## Changes made
    - 2-p1 narration: "recieves" → "receives".
    - Illustrations for 13 of 13 panels.
+   - Kit drawn for dad-v2 and bag-chevron.
 
    ## Findings for the author
    - Scene 3: the sketch shows two bodyguards; the cards define one.
@@ -182,17 +225,19 @@ user and let the wait time out.
    `Verdict: ready` when the book reads well as it stands after your fixes;
    `Verdict: needs author` when a finding needs the author before video work.
    Write "None." under a heading with nothing in it.
-8. **Push one commit** with only `book/script.json`, `book/illustrations/` and
-   `book/qc.md`: `git add` those paths, `git commit -m "vdlc: qc <film>"`, `git
+10. **Push one commit** with only `films/<film>/book/script.json`,
+   `films/<film>/book/illustrations/`, `films/<film>/book/qc.md`,
+   `films/<film>/questions.md` and `cards/kit/`: `git add` those paths, `git
+   commit -m "vdlc: qc <film>"`, `git
    push origin HEAD:vdlc/<film>`. Push before the wait ends; when time is short,
    push `qc.md` with what you have and list what you didn't check.
-9. **Follow job 6**: it should rebuild, commit "vdlc: qc <film>" and succeed. If
+11. **Follow job 6**: it should rebuild, commit "vdlc: qc <film>" and succeed. If
    it fails, the rebuild rejected your changes: report its rows. Fix them on the
    branch, then rerun with `start: book` (which waits for quality control again).
 
 ## 5. Report
 
-When `7 · ✋ Open the pull request` (shown as `book / 7 · ✋ Open the pull request`) succeeds:
+When `8 · ✋ Open the pull request` (shown as `book / 8 · ✋ Open the pull request`) succeeds:
 
 1. The pull request: `gh api "repos/<repo>/pulls?head=<owner>:vdlc/<film>&state=open"`.
    Its title starts "VDLC Picture Book (sketch draft):" for a sketch run.
@@ -207,9 +252,31 @@ When `7 · ✋ Open the pull request` (shown as `book / 7 · ✋ Open the pull r
 
 5. The quality-control verdict and findings from `qc.md`, or that the book was
    not quality-checked.
+6. The silent animatic: the `animatic` artifact of the run, and its length from
+   job 7's `ok animatic` row; or that job 7 failed and why.
+7. The open author questions: the pull request's "Questions for the author: N
+   open" line, and the questions themselves from `films/<film>/questions.md`.
 
 Lead with the outcome in one line (book ready, sketch draft or Gemini, QC verdict,
-PR link), then anything the user must decide, starting with the QC findings. Leave merging the pull request to the user.
+PR link), then anything the user must decide, starting with the QC findings and the open
+questions. Leave merging the pull request to the user.
+
+## 6. Apply the author's answers
+
+When the user answers questions (in chat, or by editing the file themselves):
+
+1. Clone `vdlc/<film>` as in step 4, and write each answer after `Answer:` in its
+   block in `films/<film>/questions.md`, word for word. Keep `Status:` lines and
+   every other block as they are. Push one commit, `vdlc: answers <film>`.
+2. Start a run with `start: script` (step 2). Job 2 applies the answers first: a
+   title answer renames the story; `yes`, `keep` or `correct` keeps a guessed line
+   and removes its `[guess]` marker; any other answer to a guess goes to Ollama,
+   whose line change is kept only when it passes the engine's checks; a note's
+   answer goes into the scene's `## Author notes`, which the script follows. Each
+   applied question becomes `Status: applied`, and the script is rewritten when a
+   scene or the canvas changed.
+3. Report job 2's `question <id>` rows: an answer that couldn't be applied is a
+   `warn` row and stays open; ask the user to rephrase it.
 
 ## Gotchas
 
@@ -228,3 +295,8 @@ PR link), then anything the user must decide, starting with the QC findings. Lea
   when the wait ends.
 - **Illustrations added after a run** show only after a rebuild: rerun with
   `start: book` (or `force`), which waits for quality control again.
+- **The kit is shared**: `cards/kit/<card-id>.svg` is used by every film that
+  casts the card, so a redraw changes the Cast page of every later book.
+- **The animatic is never committed** (`.gitignore` keeps `*.mp4`): it is only
+  the run's `animatic` artifact. `book/shots.json` is committed and reused until
+  the panels change; to replan, delete it on the branch.
