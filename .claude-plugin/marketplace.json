@@ -1,0 +1,15 @@
+{
+  "name": "vdlc",
+  "description": "Claude plugins for the vdlc (video lifecycle) pipeline by ly2xxx",
+  "owner": {
+    "name": "ly2xxx",
+    "url": "https://github.com/ly2xxx"
+  },
+  "plugins": [
+    {
+      "name": "vdlc-github",
+      "source": "./plugins/vdlc-github",
+      "description": "Start, follow and report VDLC Picture Book runs on GitHub Actions: a storyboard sketch becomes a script, consistent scene pictures (or a free sketch draft) and a book PDF. Also checks a films repository's setup and lists what only you can do."
+    }
+  ]
+}
