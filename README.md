@@ -20,7 +20,7 @@ Three parts:
 
 | Skill | Use it for |
 | :-- | :-- |
-| `vdlc-github-book` | Start a run for a film folder (Run workflow, or a `vdlc` issue when dispatch isn't allowed), follow the stage jobs, tell you when a ✋ gate waits, do the **quality-control** step while the run waits for it (check the story and every PDF page, fix small text faults, draw an SVG illustration per panel, push `book/qc.md`), and report the summary rows, the story-named book PDF, the QC verdict and the pull request. Says plainly when the run is a free **sketch draft**. |
+| `vdlc-github-book` | Start a run for a film folder (Run workflow, or a `vdlc` issue when dispatch isn't allowed), follow the stage jobs, tell you when a ✋ gate waits, do the **quality-control** step while the run waits for it (check the story and every PDF page, fix small text faults, draw the film's character kit once and an SVG illustration per panel, add notes to the author questions, push `book/qc.md`), report the summary rows, the story-named book PDF, the QC verdict, the silent animatic artifact, the open questions and the pull request, and apply the author's answers when asked. Says plainly when the run is a free **sketch draft**. |
 | `vdlc-github-setup` | Check a films content repository: adds the caller workflow and the `vdlc` label if missing, then checks secrets, the `vdlc-review` environment, the Actions pull-request setting and engine access, and lists, with links, what only you can do. |
 
 ## Install

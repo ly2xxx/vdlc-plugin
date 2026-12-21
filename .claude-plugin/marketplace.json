@@ -9,7 +9,7 @@
     {
       "name": "vdlc-github",
       "source": "./plugins/vdlc-github",
-      "description": "Start, follow, quality-check and report VDLC Picture Book runs on GitHub Actions: a storyboard sketch becomes a script, consistent scene pictures (or a free sketch draft), comic-style illustrations and a book PDF. Also checks a films repository's setup and lists what only you can do."
+      "description": "Start, follow, quality-check and report VDLC Picture Book runs on GitHub Actions: a storyboard sketch becomes a script, consistent scene pictures (or a free sketch draft), a character kit, comic-style illustrations, a book PDF and a silent animatic, with an author-question loop. Also checks a films repository's setup and lists what only you can do."
     }
   ]
 }
