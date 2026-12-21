@@ -1,13 +1,13 @@
 ---
 name: vdlc-github-book
-description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.github-film. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and reports each stage's summary rows, the picture thumbnails, the book-pdf artifact and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", or to continue a run that is waiting at a gate.
+description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.vdlc-films. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and reports each stage's summary rows, the picture thumbnails, the book-pdf artifact and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", or to continue a run that is waiting at a gate.
 ---
 
 # VDLC GitHub book
 
 You drive one run of the **VDLC Picture Book** workflow in a films content
 repository. The content repository's thin caller, `.github/workflows/vdlc-book.yml`,
-runs the engine's reusable workflow from `ly2xxx/.github-film`; the run, its jobs,
+runs the engine's reusable workflow from `ly2xxx/.vdlc-films`; the run, its jobs,
 branch `vdlc/<film>` and pull request all belong to the content repository. The
 jobs show as `book / <job name>` (for example `book / 1 · Canvas from the sketch`).
 The workflow does
