@@ -224,6 +224,7 @@ user and let the wait time out.
 
    `Verdict: ready` when the book reads well as it stands after your fixes;
    `Verdict: needs author` when a finding needs the author before video work.
+   Open author questions alone don't make a book `needs author`: they are optional.
    Write "None." under a heading with nothing in it.
 10. **Push one commit** with only `films/<film>/book/script.json`,
    `films/<film>/book/illustrations/`, `films/<film>/book/qc.md`,
@@ -258,23 +259,39 @@ When `8 · ✋ Open the pull request` (shown as `book / 8 · ✋ Open the pull r
    open" line, and the questions themselves from `films/<film>/questions.md`.
 
 Lead with the outcome in one line (book ready, sketch draft or Gemini, QC verdict,
-PR link), then anything the user must decide, starting with the QC findings and the open
-questions. Leave merging the pull request to the user.
+PR link), then anything the user must decide, starting with the QC findings. Leave
+merging the pull request to the user.
+
+**Ask the open questions once.** Author questions are optional. List the open ones
+(most important first, each with its id and a one-line reason it matters) and ask the
+user once whether they want to answer them. Then:
+
+- They answer some or all: step 6.
+- They say to skip them, or to go ahead: write `skip` as the answer to each question
+  they skipped (step 6, without the rerun unless other answers need it). A `skip`
+  answer closes the question with no change to the story.
+- They don't take them up (they move on to something else, or merge the pull
+  request): go ahead without answers. Don't ask again, and don't hold back any other
+  step: open questions never block a run, a merge or the next film. Mention once, in
+  your report, that the questions stay open in `films/<film>/questions.md`.
 
 ## 6. Apply the author's answers
 
 When the user answers questions (in chat, or by editing the file themselves):
 
 1. Clone `vdlc/<film>` as in step 4, and write each answer after `Answer:` in its
-   block in `films/<film>/questions.md`, word for word. Keep `Status:` lines and
-   every other block as they are. Push one commit, `vdlc: answers <film>`.
+   block in `films/<film>/questions.md`, word for word (`skip` for a question the
+   user chose not to answer). Keep `Status:` lines and every other block as they
+   are. Push one commit, `vdlc: answers <film>`. If `vdlc/<film>` was deleted after
+   its pull request merged, create it from `main` first.
 2. Start a run with `start: script` (step 2). Job 2 applies the answers first: a
    title answer renames the story; `yes`, `keep` or `correct` keeps a guessed line
    and removes its `[guess]` marker; any other answer to a guess goes to Ollama,
    whose line change is kept only when it passes the engine's checks; a note's
    answer goes into the scene's `## Author notes`, which the script follows. Each
    applied question becomes `Status: applied`, and the script is rewritten when a
-   scene or the canvas changed.
+   scene or the canvas changed. A `skip` answer becomes `Status: skipped` and
+   changes nothing. When every answer is `skip`, there is nothing to rerun.
 3. Report job 2's `question <id>` rows: an answer that couldn't be applied is a
    `warn` row and stays open; ask the user to rephrase it.
 
@@ -295,6 +312,9 @@ When the user answers questions (in chat, or by editing the file themselves):
   when the wait ends.
 - **Illustrations added after a run** show only after a rebuild: rerun with
   `start: book` (or `force`), which waits for quality control again.
+- **Header lines aren't questions**: a scene's header line that only explains the
+  marker ("unsure words are marked [guess: …]") is not asked; only real
+  `[guess: …]` markers and bare `[guess]` are.
 - **The kit is shared**: `cards/kit/<card-id>.svg` is used by every film that
   casts the card, so a redraw changes the Cast page of every later book.
 - **The animatic is never committed** (`.gitignore` keeps `*.mp4`): it is only
