@@ -1,12 +1,16 @@
 ---
 name: vdlc-github-book
-description: Start, follow and report a VDLC Picture Book run in a films repository (default ly2xxx/vdlc-films). Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and reports each stage's summary rows, the picture thumbnails, the book-pdf artifact and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", or to continue a run that is waiting at a gate.
+description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.github-film. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and reports each stage's summary rows, the picture thumbnails, the book-pdf artifact and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", or to continue a run that is waiting at a gate.
 ---
 
 # VDLC GitHub book
 
-You drive one run of the **VDLC Picture Book** workflow
-(`.github/workflows/vdlc-github-book.yml`) in a films repository. The workflow does
+You drive one run of the **VDLC Picture Book** workflow in a films content
+repository. The content repository's thin caller, `.github/workflows/vdlc-book.yml`,
+runs the engine's reusable workflow from `ly2xxx/.github-film`; the run, its jobs,
+branch `vdlc/<film>` and pull request all belong to the content repository. The
+jobs show as `book / <job name>` (for example `book / 1 · Canvas from the sketch`).
+The workflow does
 the work: Ollama reads the sketches and writes the script, Gemini (or the sketch
 draft) makes the pictures, and each stage's own report decides pass or fail. You
 start the run, keep the user informed at every ✋ gate, and report the result. You
@@ -21,12 +25,15 @@ resolve → 1 · Canvas from the sketch → ✋ Review canvas → 2 · Ollama wr
 
 ## 0. Check the ground
 
-1. The repository: the user names it, else `ly2xxx/vdlc-films`.
-2. The workflow is on the default branch: `gh api repos/<repo>/contents/.github/workflows/vdlc-github-book.yml`.
-   If it isn't there, or the user asks about setup, use the `vdlc-github-setup` skill first.
+1. The repository: the user names it, else `ly2xxx/yang_film_studio`.
+2. The caller is on the default branch: `gh api repos/<repo>/contents/.github/workflows/vdlc-book.yml`.
+   Call it `<wf>` = `vdlc-book.yml` below. If it isn't there but
+   `.github/workflows/vdlc-github-book.yml` is (the engine repository running its own
+   films), use `<wf>` = `vdlc-github-book.yml`. If neither is there, or the user asks
+   about setup, use the `vdlc-github-setup` skill first.
 3. The film folder exists: `gh api repos/<repo>/contents/films/<film>`. List `films/`
    if the user didn't name one, and ask which.
-4. Look for a run already going for the same film (`gh api "repos/<repo>/actions/workflows/vdlc-github-book.yml/runs?per_page=10"`,
+4. Look for a run already going for the same film (`gh api "repos/<repo>/actions/workflows/<wf>/runs?per_page=10"`,
    status `queued`, `in_progress` or `waiting`). Runs for one film share a
    concurrency group, so a second run waits for the first. Offer to follow the
    existing run instead.
@@ -52,7 +59,7 @@ for the pictures stage).
 Prefer **workflow dispatch** when you can:
 
 ```bash
-gh api -X POST repos/<repo>/actions/workflows/vdlc-github-book.yml/dispatches \
+gh api -X POST repos/<repo>/actions/workflows/<wf>/dispatches \
   -f ref=main -f 'inputs[film]=<film>' -f 'inputs[start]=auto' \
   -f 'inputs[force]=false' -f 'inputs[image_backend]=auto'
 ```
@@ -65,7 +72,7 @@ gh api repos/<repo>/issues -f title="Picture book: <film>" -f 'labels[]=vdlc' \
   -f body=$'film: <film>\nimage_backend: <auto|gemini|sketch>'
 ```
 
-Then find the run: the newest run of `vdlc-github-book.yml` created after you
+Then find the run: the newest run of `<wf>` created after you
 started (`created` later than your request). Give the user its link.
 
 ## 3. Follow it
@@ -94,7 +101,7 @@ gh api repos/<repo>/actions/runs/<run_id>/jobs --jq '.jobs[] | [.name, .status, 
 
 ## 4. Report
 
-When `6 · ✋ Open the pull request` succeeds:
+When `6 · ✋ Open the pull request` (shown as `book / 6 · ✋ Open the pull request`) succeeds:
 
 1. The pull request: `gh api "repos/<repo>/pulls?head=<owner>:vdlc/<film>&state=open"`.
    Its title starts "VDLC Picture Book (sketch draft):" for a sketch run.
