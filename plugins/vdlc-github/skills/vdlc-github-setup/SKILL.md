@@ -115,8 +115,10 @@ are missing or couldn't be checked:
   "Workflow permissions".
 - Engine access (only when the engine is private): see step 1.
 - Optional variables (`https://github.com/<repo>/settings/variables/actions`):
-  `VDLC_TEXT_MODEL`, `VDLC_VISION_MODEL`, `VDLC_IMAGE_MODEL`, `VDLC_MAX_IMAGES`.
-  Each falls back to its default when unset.
+  `VDLC_TEXT_MODEL`, `VDLC_VISION_MODEL`, `VDLC_IMAGE_MODEL`, `VDLC_MAX_IMAGES`,
+  `VDLC_QC_MINUTES` (minutes the run waits for the quality-control report before
+  the pull request, 0–300, default 60; `0` skips it). Each falls back to its
+  default when unset.
 
 ## 5. Report
 

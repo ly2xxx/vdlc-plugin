@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-book
-description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.vdlc-films. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and reports each stage's summary rows, the picture thumbnails, the book-pdf artifact and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", or to continue a run that is waiting at a gate.
+description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.vdlc-films. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered stage jobs, tells the user when a ✋ review gate is waiting (with the run link), and does the quality-control step while the run waits for it, checking the story and every PDF page, fixing small text faults, drawing an SVG illustration per panel when able, and pushing book/qc.md. Then reports the summary rows, the story-named book PDF and the pull request, saying plainly when the run is a sketch draft. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", "quality-check the book", or to continue a run that is waiting at a gate.
 ---
 
 # VDLC GitHub book
@@ -13,14 +13,16 @@ jobs show as `book / <job name>` (for example `book / 1 · Canvas from the sketc
 The workflow does
 the work: Ollama reads the sketches and writes the script, Gemini (or the sketch
 draft) makes the pictures, and each stage's own report decides pass or fail. You
-start the run, keep the user informed at every ✋ gate, and report the result. You
-never approve a gate, merge the pull request or say a stage passed unless its job
-says so.
+start the run, keep the user informed at every ✋ gate, do the quality-control step
+when the run waits for it (step 4), and report the result. You never approve a
+gate, merge the pull request or say a stage passed unless its job says so. The
+quality-control step is the only time you write to the branch `vdlc/<film>`.
 
 ```text
 resolve → 1 · Canvas from the sketch → ✋ Review canvas → 2 · Ollama writes the script
         → ✋ Review script → 3 · Reference sheets → ✋ Review sheets
-        → 4 · Scene pictures + consistency check → 5 · Book PDF → 6 · ✋ Open the pull request
+        → 4 · Scene pictures + consistency check → 5 · Book PDF
+        → 6 · ⏸ Quality control (waits for book/qc.md from you) → 7 · ✋ Open the pull request
 ```
 
 ## 0. Check the ground
@@ -98,23 +100,116 @@ gh api repos/<repo>/actions/runs/<run_id>/jobs --jq '.jobs[] | [.name, .status, 
   the `start` stage to rerun from.
 - **Sketch draft**: stage 3 reports "sketch draft: no sheet" rows and stage 4
   "sketch draft from <crop>". That is expected, not a failure.
+- **`5 · Book PDF` succeeded**: start step 4 at once. Don't wait for job 6 to
+  show as running: it counts any `qc.md` committed after the book job's commit.
 
-## 4. Report
+## 4. Quality control
 
-When `6 · ✋ Open the pull request` (shown as `book / 6 · ✋ Open the pull request`) succeeds:
+Job `6 · ⏸ Quality control` waits up to `VDLC_QC_MINUTES` minutes (default 60;
+its summary says "Waiting up to N minutes …") for `films/<film>/book/qc.md` on
+`vdlc/<film>`. When the file arrives, it rebuilds the book with `--force`, commits
+the result, and job 7 puts `qc.md` at the top of the pull request. If nothing
+arrives, the pull request opens marked "Not quality-checked". If the summary says
+"Quality control skipped", the repository set `VDLC_QC_MINUTES=0`: skip this
+step. Pushing needs write access to the content repository; without it, tell the
+user and let the wait time out.
+
+1. **Get the branch** into a scratch folder: `git clone -q --depth 50 -b
+   vdlc/<film> https://github.com/<repo> <dir>`.
+2. **Look at every page.** `book/book.json` names the PDF in `pdf` and lists the
+   pages. Render each page to an image and look at all of them:
+
+   ```bash
+   pip install -q pymupdf
+   python -c "import pymupdf,sys; d=pymupdf.open(sys.argv[1]); [p.get_pixmap(dpi=80).save(f'{sys.argv[2]}/page-{i+1:02}.png') for i,p in enumerate(d)]" <pdf> <out-dir>
+   ```
+
+   Also read the book job's summary for `layout` warn rows ("text runs past the
+   bottom margin") and `panel <id> illustration` warn rows.
+3. **Read the story**: `book/script.json` (the panels), `scenes/*.md` (each
+   scene's Action and Dialogue), the cards the scenes link (`cards/characters`,
+   `cards/props`, `cards/styles`), and each panel's picture,
+   `book/pictures/<panel>.jpg` (in a sketch draft, the notebook sketch).
+4. **Check**:
+   - layout: text overlapping, cut off or past the bottom margin; the title page;
+   - story: each narration matches its picture and its scene's Action; the panels
+     tell the scenes in order; names stay the same throughout;
+   - language: typos and grammar; each gloss means what its dialogue line says.
+5. **Fix only text**, and only in `book/script.json`: a panel's `narration`, a
+   dialogue item's `gloss`, and typos in them. Narration stays English, at most
+   40 words, with no Chinese characters; a gloss stays non-empty English. Never
+   change panel ids, the number of panels, speakers, dialogue `line`s, scene
+   files, cards, `book/script.md`, or `book.json` and the PDF (the job rebuilds
+   them). Anything bigger, such as a wrong scene order, a missing beat or a
+   character who doesn't match the sketch, is a finding for the author, not a fix.
+6. **Draw illustrations, if you can.** One `book/illustrations/<panel>.svg` per
+   panel, drawn after looking at that panel's picture and reading its narration
+   and its scene's Action. It shows the same moment as the sketch, in comic style.
+   The book puts it below the sketch, with the narration in a caption box under it.
+   - `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"
+     viewBox="0 0 800 600">`, with a full-size background `<rect>`.
+   - Bold dark ink outlines (`stroke-width` 4–6), flat fills, at most about 6
+     colours, taken from the style card's tokens where it names any.
+   - Characters and props as their cards' prompt text describes them, the same in
+     every panel (same clothes, hair and colours).
+   - Only `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `path` and
+     `g`. No `<text>` (the words are already on the page), and no `<filter>`,
+     `<image>`, `<script>`, `<style>`, gradients, external links or entities.
+   - Under 200 KB each. Check every file loads and has a size:
+     `python -c "import sys; from svglib.svglib import svg2rlg; d=svg2rlg(sys.argv[1]); assert d is not None and d.width > 0 and d.height > 0" <svg>`
+     (`pip install -q svglib`).
+   - Optional preview: copy the film into another scratch folder, run the
+     engine's `python -m vdlc book films/<film> --force` there with `PYTHONPATH`
+     pointing at a clone of `ly2xxx/.vdlc-films`, and render the pages again.
+     Don't commit what the preview writes.
+
+   If you can't draw, say so in `qc.md` and leave the pages as they are.
+7. **Write `films/<film>/book/qc.md`** in exactly this shape:
+
+   ```markdown
+   # Quality control: <film>
+
+   Verdict: ready
+
+   ## Changes made
+   - 2-p1 narration: "recieves" → "receives".
+   - Illustrations for 13 of 13 panels.
+
+   ## Findings for the author
+   - Scene 3: the sketch shows two bodyguards; the cards define one.
+   ```
+
+   `Verdict: ready` when the book reads well as it stands after your fixes;
+   `Verdict: needs author` when a finding needs the author before video work.
+   Write "None." under a heading with nothing in it.
+8. **Push one commit** with only `book/script.json`, `book/illustrations/` and
+   `book/qc.md`: `git add` those paths, `git commit -m "vdlc: qc <film>"`, `git
+   push origin HEAD:vdlc/<film>`. Push before the wait ends; when time is short,
+   push `qc.md` with what you have and list what you didn't check.
+9. **Follow job 6**: it should rebuild, commit "vdlc: qc <film>" and succeed. If
+   it fails, the rebuild rejected your changes: report its rows. Fix them on the
+   branch, then rerun with `start: book` (which waits for quality control again).
+
+## 5. Report
+
+When `7 · ✋ Open the pull request` (shown as `book / 7 · ✋ Open the pull request`) succeeds:
 
 1. The pull request: `gh api "repos/<repo>/pulls?head=<owner>:vdlc/<film>&state=open"`.
    Its title starts "VDLC Picture Book (sketch draft):" for a sketch run.
 2. The book: the `book-pdf` artifact of the run
-   (`gh api repos/<repo>/actions/runs/<run_id>/artifacts`), and
-   `films/<film>/book/book.pdf` on the branch.
+   (`gh api repos/<repo>/actions/runs/<run_id>/artifacts`), and the PDF on the
+   branch, named after the story: `films/<film>/book/<story-name>.pdf`, the file
+   `book/book.json` names in `pdf`.
 3. The thumbnails stage 4 put in its summary, or the pictures under
    `films/<film>/book/pictures/` on the branch.
 4. `films/<film>/book/checks.json`: panels that failed or needed redraws, and the
    `backend` of each.
 
-Lead with the outcome in one line (book ready, sketch draft or Gemini, PR link), then
-anything the user must decide. Leave merging the pull request to the user.
+5. The quality-control verdict and findings from `qc.md`, or that the book was
+   not quality-checked.
+
+Lead with the outcome in one line (book ready, sketch draft or Gemini, QC verdict,
+PR link), then anything the user must decide, starting with the QC findings. Leave merging the pull request to the user.
 
 ## Gotchas
 
@@ -127,3 +222,9 @@ anything the user must decide. Leave merging the pull request to the user.
   prompt text needs changing, not the scene file.
 - **No Gemini key, but the user wants real pictures**: the run will be a sketch
   draft. Point them at the `vdlc-github-setup` skill to add the secret first.
+- **The run waits at `6 · ⏸ Quality control` and nobody is doing step 4** (for
+  example the session that started the run has ended): a new session can do it
+  while the wait lasts. Otherwise the pull request opens "Not quality-checked"
+  when the wait ends.
+- **Illustrations added after a run** show only after a rebuild: rerun with
+  `start: book` (or `force`), which waits for quality control again.
