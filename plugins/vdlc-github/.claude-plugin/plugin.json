@@ -1,8 +1,8 @@
 {
   "name": "vdlc-github",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "displayName": "VDLC GitHub",
-  "description": "Drive the VDLC Picture Book workflow in a films repository from Claude: start a run from a film folder, follow its stages and review gates, and report the summary, thumbnails and the book PDF, saying plainly when a run is a free sketch draft. A setup skill checks the repository and walks you through the secrets, review environment and Actions setting only you can change.",
+  "description": "Drive the VDLC Picture Book workflow in a films repository from Claude: start a run from a film folder, follow its stages and review gates, quality-check the book while the run waits (story, page layout, small text fixes, SVG illustrations, a qc.md report), and report the summary, the book PDF and the pull request, saying plainly when a run is a free sketch draft. A setup skill checks the repository and walks you through the secrets, review environment and Actions setting only you can change.",
   "author": {
     "name": "ly2xxx",
     "url": "https://github.com/ly2xxx"
@@ -10,5 +10,14 @@
   "homepage": "https://github.com/ly2xxx/vdlc-plugin",
   "repository": "https://github.com/ly2xxx/vdlc-plugin",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "keywords": ["vdlc", "video", "storyboard", "picture-book", "github-actions", "ollama", "gemini", "obsidian"]
+  "keywords": [
+    "vdlc",
+    "video",
+    "storyboard",
+    "picture-book",
+    "github-actions",
+    "ollama",
+    "gemini",
+    "obsidian"
+  ]
 }
