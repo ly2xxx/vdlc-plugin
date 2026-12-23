@@ -1,9 +1,15 @@
 ---
 name: vdlc-github-setup
-description: Check that a films content repository (default ly2xxx/yang_film_studio) is ready for the VDLC Picture Book workflow from the engine repository ly2xxx/.vdlc-films, add what can be added (the thin caller workflow and the vdlc label), and walk the user through the steps only they can do (OLLAMA_API_KEY and optional GEMINI_API_KEY secrets, the vdlc-review environment with required reviewers, and the Actions setting that lets the workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up a new films repo", or when vdlc-github-book finds the workflow or a secret missing.
+description: Check that a studio repository (default ly2xxx/yang_film_studio) is ready for films, daily shows or both, and add what can be added. Films use the VDLC Picture Book workflow from ly2xxx/.vdlc-films (the thin caller and the vdlc label); shows use the daily show workflow from ly2xxx/.vdlc-shows (the show's folder and its own workflow). Then walk the user through the steps only they can do (OLLAMA_API_KEY and the optional secrets, the vdlc-review environment for films, the Actions setting that lets a workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up a new films repo", "add a daily show", "set up a new show", "is my show ready", or when vdlc-github-book or vdlc-github-show finds the workflow or a secret missing.
 ---
 
 # VDLC GitHub setup
+
+**First, films, shows or both?** Take it from the request ("add a daily show", "set up a
+films repo"); if it doesn't say, ask once. Films: steps 1 to 5. Shows: "Daily shows"
+below, with the same rules. A repository can hold both, and neither needs the other.
+
+# Films
 
 You make one films **content** repository ready for the **VDLC Picture Book**
 workflow, then hand over to the `vdlc-github-book` skill. Do what you can yourself,
@@ -125,3 +131,91 @@ are missing or couldn't be checked:
 One line on readiness: "ready", "ready as sketch drafts only" (no `GEMINI_API_KEY`),
 or "not ready" with what blocks it. Then the user's list from step 4. When it is
 ready, offer to start a run with the `vdlc-github-book` skill.
+
+# Daily shows
+
+A daily show is a cartoon stand-up set about one news story, made every day by GitHub
+Actions. Two repositories are involved:
+
+- **Engine**: `ly2xxx/.vdlc-shows`, public. It holds the `vdlc_shows` Python package,
+  the reusable workflow `.github/workflows/vdlc-github-show.yml` and the template
+  `templates/show.yml`. Its README lists every file, setting and command of a show.
+  You never change it here.
+- **Studio**: the user's repository, default `ly2xxx/yang_film_studio`. It holds
+  `shows/<show>/` and one short workflow for each show, which calls the engine at one
+  full commit. Everything below belongs to the studio repository.
+
+A show is ready when the studio repository has:
+
+| # | What | Who | Needed for |
+| :-- | :-- | :-- | :-- |
+| 1 | `shows/<show>/` with `show.toml`, `sources.py`, `prompts.py`, `checks.py`, `stage.py` | you, with the user's answers | every run |
+| 2 | `.github/workflows/<show>.yml` on the default branch, from the engine's template | you | every run |
+| 3 | Secret `OLLAMA_API_KEY` | **the user** | choosing the stories, writing the script |
+| 4 | "Allow GitHub Actions to create and approve pull requests" | **the user** | the last job to open the pull request |
+| 5 | The label `<prefix>-topics` | nobody: the first run makes it | `/pick` |
+| 6 | Secrets `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_TO` (optional) | **the user** | emails; a run goes on without them |
+
+A show needs no `vdlc` label, no `vdlc-review` environment and no `GEMINI_API_KEY`.
+
+## A. Check a show that is there
+
+1. Find the shows: the workflows whose `uses:` names
+   `ly2xxx/.vdlc-shows/.github/workflows/vdlc-github-show.yml@<commit>`. The commit is a
+   full 40-letter id, never `main`: a change to the engine reaches a show only when its
+   workflow changes.
+2. Check the folder with the engine at that commit, from a clone of the studio
+   repository. It needs Python 3.12 and writes nothing:
+
+   ```bash
+   git clone -q https://github.com/ly2xxx/.vdlc-shows <engine> && git -C <engine> checkout -q <commit>
+   pip install -q -r <engine>/requirements.txt
+   PYTHONPATH=<engine> python -m vdlc_shows check --show shows/<show>
+   ```
+
+   Report its `fail` rows word for word. Its rows for the Ollama key and the mail
+   settings are about the session you run it in, not the repository's secrets: leave
+   them out.
+3. In the workflow, `show:` names the folder, and the label in `if:` is the
+   `prefix` of `show.toml` with `-topics`. A prefix that differs makes every `/pick` do
+   nothing.
+4. Go to step C.
+
+## B. Add a new show
+
+1. **Ask, in one message**, for what only the user can decide: the show's name and its
+   host, what it is about and which news feeds it reads, the languages (English, Chinese
+   or both), and the hour in UTC. Suggest an hour away from the studio's other shows, on
+   an odd minute such as `:17`. The host is an invented character: no real person's
+   likeness or voice.
+2. **The folder.** On a new branch, copy the engine's `tests/fixtures/show`, a small
+   invented show, to `shows/<show>/` and put the user's answers in `show.toml`. The other
+   four files are only an example: the news is made up, and the host is a placeholder.
+   Say so, and build the real ones with the user (`sources.py` first, from feeds whose
+   terms allow it) before the show goes live.
+3. **The workflow.** Copy the engine's `templates/show.yml` to
+   `.github/workflows/<show>.yml`. Change every `my-show`, `My Show` and `MY_SHOW`, the
+   folder and the hour. For `COMMIT`, use the commit that the studio's other shows name, so
+   that their tests can share one engine; for a first show, the newest:
+   `gh api repos/ly2xxx/.vdlc-shows/commits/main --jq .sha`.
+4. **Check it** as in step A, until no row fails.
+5. **Open a pull request; don't put the files on the default branch yourself.** Once the
+   workflow is there, the show runs every day and opens an issue and a pull request each
+   time. Merging is the user's word for "go live", and it waits until the example files
+   are replaced. If a push of the workflow file is refused, give the user the template
+   link (`https://github.com/ly2xxx/.vdlc-shows/blob/main/templates/show.yml`) and the
+   path to save it at.
+
+## C. What only the user can do for a show
+
+Check what you can, then list, with links, only what is missing or couldn't be checked:
+
+- Secrets, as in step 4 of the films part (names only): `OLLAMA_API_KEY` (required), and
+  for emails `MAIL_USERNAME`, `MAIL_PASSWORD` (for Gmail an app password), `MAIL_TO`, and
+  `MAIL_SERVER` when it isn't Gmail.
+- The Actions setting `can_approve_pull_request_reviews`, as in step 4.
+- Optional variables: `<PREFIX>_LANGUAGE`, `<PREFIX>_MODEL`, `<PREFIX>_VOICE` and
+  `<PREFIX>_VOICE_ZH`, with the prefix in capitals (`SAFE_MODE_MODEL`), and `OLLAMA_HOST`.
+
+Report each show in one line: "ready", "ready, without emails", or "not ready" with what
+blocks it. When one is ready, offer to start an episode with the `vdlc-github-show` skill.

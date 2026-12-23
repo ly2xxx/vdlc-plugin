@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/vdlc-github"
 
@@ -39,7 +41,7 @@ def test_plugin_manifest():
 
 def test_every_skill_has_name_and_description():
     skills = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
-    assert [s.parent.name for s in skills] == ["vdlc-github-book", "vdlc-github-setup"]
+    assert [s.parent.name for s in skills] == ["vdlc-github-book", "vdlc-github-setup", "vdlc-github-show"]
     for skill in skills:
         fields = _front_matter(skill)
         assert fields.get("name") == skill.parent.name
@@ -55,9 +57,37 @@ def test_skills_call_no_sdlc_repository():
             assert name not in text, f"{skill} mentions {name}"
 
 
-def test_skills_point_at_engine_and_content_repos():
-    for skill in (PLUGIN / "skills").glob("*/SKILL.md"):
-        text = skill.read_text(encoding="utf-8")
-        assert "ly2xxx/.vdlc-films" in text
-        assert "ly2xxx/yang_film_studio" in text
-        assert "vdlc-book.yml" in text
+FILMS, SHOWS = ("ly2xxx/.vdlc-films", "vdlc-book.yml"), ("ly2xxx/.vdlc-shows", "vdlc-github-show.yml")
+
+
+@pytest.mark.parametrize("skill, engines", [
+    ("vdlc-github-book", [FILMS]), ("vdlc-github-show", [SHOWS]), ("vdlc-github-setup", [FILMS, SHOWS])])
+def test_skills_point_at_engine_and_content_repos(skill, engines):
+    text = (PLUGIN / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+    assert "ly2xxx/yang_film_studio" in text
+    for repository, workflow in engines:
+        assert repository in text and workflow in text
+
+
+def test_the_show_skill_says_what_a_run_does():
+    text = (PLUGIN / "skills/vdlc-github-show/SKILL.md").read_text(encoding="utf-8")
+    for stage in ("1 · Find the stories", "2 · Write the script", "3 · Record the voice", "4 · Film the video",
+                  "5 · Make the script book", "6 · Open the pull request", "Report what went wrong"):
+        assert stage in text, stage
+    assert "/pick" in text and "OLLAMA_API_KEY" in text
+
+
+def test_descriptions_cover_films_and_shows():
+    market = _json(ROOT / ".claude-plugin/marketplace.json")
+    entry = next(p for p in market["plugins"] if p["name"] == "vdlc-github")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for text in (entry["description"], _json(PLUGIN / ".claude-plugin/plugin.json")["description"], readme):
+        assert "film" in text.lower() and "show" in text.lower()
+    for skill in (PLUGIN / "skills").iterdir():
+        assert f"`{skill.name}`" in readme
+
+
+def test_the_films_part_of_the_setup_stays():
+    text = (PLUGIN / "skills/vdlc-github-setup/SKILL.md").read_text(encoding="utf-8")
+    for part in ("templates/vdlc-book.yml", "vdlc-review", "GEMINI_API_KEY", "labels -f name=vdlc", "engine_ref", "templates/show.yml"):
+        assert part in text, part
