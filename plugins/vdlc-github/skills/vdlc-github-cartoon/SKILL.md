@@ -110,13 +110,15 @@ the author is happy with the lines, because a changed line can throw the plan aw
 2. **Names**, `cartoon/cast.json`. `panels.<panel>.people` names the people of a drawing in the
    order they are drawn. An `extra-1`, or a wrong name, is somebody the engine couldn't
    recognise: write the right name there, one that `people` has. They keep still and
-   silent until they have one. In `voices`, `speakers` are the script's names for that
+   silent until they have one. The captions show `name` from `people` and `voices`: write "Mum" and
+   "Dad" for a "Parents 2". In `voices`, `speakers` are the script's names for that
    voice; you may add `"voice"` (a Kokoro voice), `"pace"` (0.5 to 1.6) and `"change"`
    (`small`, `deep`, `muffled`).
 3. **Things that move.** A thing can act when its drawing has a label:
    `<g id="prop:jar">` around the shapes that belong together, `<g id="who:sister">` on a
    person's group. Add only these `<g>` tags and ids in `book/illustrations/<panel>.svg`; the
-   picture must look the same as before.
+   picture must look the same as before. `cast.json` is not made again: write the new name in its
+   place in `panels.<panel>.props` or `people`, too, in the order they are drawn.
 4. **The plan**, `cartoon/acting.json`. For each panel a `camera` (`hold`, `push-in`, `pull-back`,
    `pan-left`, `pan-right`, or `close-up` with `on` a name) and at most 8 `cues`:
 
@@ -133,7 +135,8 @@ the author is happy with the lines, because a changed line can throw the plan aw
    that moves when the words say so, one sound. Leave quiet pictures quiet.
 5. **Check it with the engine**, from the studio's folder. `acting` must say "kept as it is":
    anything else names what can't be played, and it has written a plan of its own over yours,
-   so keep a copy. Then take the stills again and look at them. Needs a Chrome; `VDLC_CHROME`
+   so keep a copy. Then take the stills again and look at them:
+   the thing a line speaks of is in the picture, and the camera is on who speaks. Needs a Chrome; `VDLC_CHROME`
    names one that isn't Google Chrome.
 
    ```bash
