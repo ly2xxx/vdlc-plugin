@@ -1,13 +1,14 @@
 ---
 name: vdlc-github-setup
-description: Check that a studio repository (default ly2xxx/yang_film_studio) is ready for films, daily shows or both, and add what can be added. Films use the VDLC Picture Book workflow from ly2xxx/.vdlc-films (the thin caller and the vdlc label); shows use the daily show workflow from ly2xxx/.vdlc-shows (the show's folder and its own workflow). Then walk the user through the steps only they can do (OLLAMA_API_KEY and the optional secrets, the vdlc-review environment for films, the Actions setting that lets a workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up a new films repo", "add a daily show", "set up a new show", "is my show ready", or when vdlc-github-book or vdlc-github-show finds the workflow or a secret missing.
+description: Check that a studio repository (default ly2xxx/yang_film_studio) is ready for picture books, cartoons, daily shows or any of them, and add what can be added. Books and cartoons use workflows from ly2xxx/.vdlc-films (a thin caller and a label each); shows use the daily show workflow from ly2xxx/.vdlc-shows (the show's folder and its own workflow). Then walk the user through the steps only they can do (OLLAMA_API_KEY and the optional secrets, the vdlc-review environment for books, the Actions setting that lets a workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up cartoons", "add a daily show", "is my show ready", or when vdlc-github-book, vdlc-github-cartoon or vdlc-github-show finds the workflow or a secret missing.
 ---
 
 # VDLC GitHub setup
 
-**First, films, shows or both?** Take it from the request ("add a daily show", "set up a
-films repo"); if it doesn't say, ask once. Films: steps 1 to 5. Shows: "Daily shows"
-below, with the same rules. A repository can hold both, and neither needs the other.
+**First, films, cartoons, shows or several?** Take it from the request ("add a daily show",
+"set up a films repo"); if it doesn't say, ask once. Films: steps 1 to 5. Cartoons of
+finished books: "Cartoons" below, after the films. Shows: "Daily shows" below, with the same
+rules. Films and shows don't need each other; a cartoon needs a finished book.
 
 # Films
 
@@ -131,6 +132,31 @@ are missing or couldn't be checked:
 One line on readiness: "ready", "ready as sketch drafts only" (no `GEMINI_API_KEY`),
 or "not ready" with what blocks it. Then the user's list from step 4. When it is
 ready, offer to start a run with the `vdlc-github-book` skill.
+
+# Cartoons
+
+A cartoon is a film of a finished picture book. It uses the films' engine and secret, so a
+studio that makes books is nearly ready:
+
+| # | What | Who | Needed for |
+| :-- | :-- | :-- | :-- |
+| 1 | `.github/workflows/vdlc-cartoon.yml` on the default branch, from the engine's `templates/vdlc-cartoon.yml` | you | every run |
+| 2 | The label `vdlc-cartoon` | you | issue-started runs |
+| 3 | A finished book: `films/<film>/book/script.json` and a drawing for every panel | the author, with `vdlc-github-book` | every run |
+| 4 | Secret `OLLAMA_API_KEY` | **the user** | the added lines and the acting; without it the film has the book's words and a simple plan |
+| 5 | "Allow GitHub Actions to create and approve pull requests" | **the user** | the pull request with the lines |
+
+It needs no `GEMINI_API_KEY` and no `vdlc-review` environment: the author's `/film` reply is the
+gate. Add the caller as in step 2 of the films part, with this template and path, and the
+label like this:
+
+```bash
+gh api repos/<repo>/labels/vdlc-cartoon >/dev/null 2>&1 || \
+  gh api repos/<repo>/labels -f name=vdlc-cartoon -f color=F2A03D -f description="Start a VDLC Cartoon run"
+```
+
+Check items 4 and 5 as in step 4. Report in one line ("ready", or what blocks it), name the
+films whose book is finished, and offer to start one with the `vdlc-github-cartoon` skill.
 
 # Daily shows
 
