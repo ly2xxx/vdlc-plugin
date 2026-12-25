@@ -181,6 +181,10 @@ user and let the wait time out.
    - Only `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `path` and
      `g`. No `<text>` (the words are already on the page), and no `<filter>`,
      `<image>`, `<script>`, `<style>`, gradients, external links or entities.
+   - Label what may move in a cartoon of this book: each character in a group of its own,
+     `<g id="who:sister">`, and each thing that the story moves or names, `<g id="prop:jar">`,
+     with the card's id or a short name in small letters. The page looks the same with or
+     without the labels; `vdlc-github-cartoon` can then move the right piece.
    - Under 200 KB each. Check every file loads and has a size:
      `python -c "import sys; from svglib.svglib import svg2rlg; d=svg2rlg(sys.argv[1]); assert d is not None and d.width > 0 and d.height > 0" <svg>`
      (`pip install -q svglib`).
