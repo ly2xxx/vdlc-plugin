@@ -1,0 +1,269 @@
+{
+  "film": "developer",
+  "lines": [
+    {
+      "id": 15,
+      "scene": "door",
+      "who": "narrator",
+      "text": "Claude gets written skills for books, cartoons, shows and guides.",
+      "mood": "deadpan",
+      "from": [
+        "purpose"
+      ],
+      "joke": false
+    },
+    {
+      "id": 16,
+      "scene": "door",
+      "who": "narrator",
+      "text": "It is for people using Claude with studio or code repositories.",
+      "mood": "deadpan",
+      "from": [
+        "purpose"
+      ],
+      "joke": false
+    },
+    {
+      "id": 17,
+      "scene": "door",
+      "who": "narrator",
+      "text": "A request travels through the project.",
+      "mood": "deadpan",
+      "from": [
+        "traveller"
+      ],
+      "joke": false
+    },
+    {
+      "id": 18,
+      "scene": "door",
+      "who": "traveller",
+      "text": "Finally, a door. I was a rumor in a folder.",
+      "mood": "excited",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 19,
+      "scene": "gate:1",
+      "who": "narrator",
+      "text": "The book gate has a person who approves the review.",
+      "mood": "deadpan",
+      "from": [
+        "decision:1"
+      ],
+      "joke": false
+    },
+    {
+      "id": 20,
+      "scene": "gate:1",
+      "who": "narrator",
+      "text": "A yes continues the run. A no stops it.",
+      "mood": "deadpan",
+      "from": [
+        "decision:1"
+      ],
+      "joke": false
+    },
+    {
+      "id": 21,
+      "scene": "gate:1",
+      "who": "traveller",
+      "text": "Tiny chairs make waiting easier.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 22,
+      "scene": "gate:2",
+      "who": "narrator",
+      "text": "The cartoon gate has a person who decides about filming.",
+      "mood": "deadpan",
+      "from": [
+        "decision:2"
+      ],
+      "joke": false
+    },
+    {
+      "id": 23,
+      "scene": "gate:2",
+      "who": "narrator",
+      "text": "A yes records voices and films. A no leaves added lines waiting.",
+      "mood": "deadpan",
+      "from": [
+        "decision:2"
+      ],
+      "joke": false
+    },
+    {
+      "id": 24,
+      "scene": "gate:2",
+      "who": "traveller",
+      "text": "Filming sounds like a loud nap.",
+      "mood": "happy",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 25,
+      "scene": "gate:3",
+      "who": "narrator",
+      "text": "A person judges the map and lines at the explain gate.",
+      "mood": "deadpan",
+      "from": [
+        "decision:3"
+      ],
+      "joke": false
+    },
+    {
+      "id": 26,
+      "scene": "gate:3",
+      "who": "narrator",
+      "text": "A yes films the guide. A no corrects the map and lines first.",
+      "mood": "deadpan",
+      "from": [
+        "decision:3"
+      ],
+      "joke": false
+    },
+    {
+      "id": 27,
+      "scene": "gate:3",
+      "who": "traveller",
+      "text": "My map is mostly arrows and crayon.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 28,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "Setup checks the repository and adds what is missing.",
+      "mood": "deadpan",
+      "from": [
+        "part:setup"
+      ],
+      "joke": false
+    },
+    {
+      "id": 29,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "The book room guides Claude through making and checking a picture book.",
+      "mood": "deadpan",
+      "from": [
+        "part:book"
+      ],
+      "joke": false
+    },
+    {
+      "id": 30,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "Cartoon turns a finished picture book into a short talking cartoon.",
+      "mood": "deadpan",
+      "from": [
+        "part:cartoon"
+      ],
+      "joke": false
+    },
+    {
+      "id": 31,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "Show runs a daily cartoon from one news story.",
+      "mood": "deadpan",
+      "from": [
+        "part:show"
+      ],
+      "joke": false
+    },
+    {
+      "id": 32,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "Explain makes a page and two films about code.",
+      "mood": "deadpan",
+      "from": [
+        "part:explain"
+      ],
+      "joke": false
+    },
+    {
+      "id": 33,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "This command adds the marketplace. This command installs the plugin.",
+      "mood": "deadpan",
+      "from": [
+        "start:run"
+      ],
+      "joke": false
+    },
+    {
+      "id": 34,
+      "scene": "desk",
+      "who": "traveller",
+      "text": "The screen blinks. I blink back.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 35,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "This command prepares and runs the tests quietly.",
+      "mood": "deadpan",
+      "from": [
+        "start:test"
+      ],
+      "joke": false
+    },
+    {
+      "id": 36,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "Read these files first. A typical change edits a book run instruction.",
+      "mood": "deadpan",
+      "from": [
+        "start:read_first",
+        "start:change_here"
+      ],
+      "joke": false
+    },
+    {
+      "id": 37,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "An engine, not here, holds changes to how books are made.",
+      "mood": "deadpan",
+      "from": [
+        "start:rule"
+      ],
+      "joke": false
+    },
+    {
+      "id": 38,
+      "scene": "end",
+      "who": "narrator",
+      "text": "The request comes out.",
+      "mood": "deadpan",
+      "from": [
+        "traveller"
+      ],
+      "joke": false
+    },
+    {
+      "id": 39,
+      "scene": "end",
+      "who": "traveller",
+      "text": "I kept my corners.",
+      "mood": "happy",
+      "from": [],
+      "joke": true
+    }
+  ]
+}
