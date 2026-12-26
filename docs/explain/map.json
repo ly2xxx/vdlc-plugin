@@ -1,0 +1,328 @@
+{
+  "repo": "ly2xxx/vdlc-plugin",
+  "commit": "8a3bb6526c04db2c3171e34cacf3bb6308317891",
+  "focus": "",
+  "kind": "collection",
+  "purpose": {
+    "text": "Gives Claude written skills to set up, run, follow and report VDLC picture books, cartoons, daily shows and code guides.",
+    "for_whom": "people using Claude with studio or code repositories",
+    "evidence": [
+      {
+        "path": "README.md",
+        "quote": "The plugin holds no pipeline code. It is written instructions that Claude follows when you ask it to set a repository",
+        "line": 24
+      },
+      {
+        "path": "README.md",
+        "quote": "The `vdlc-github` Claude plugin. Three things are for a studio repository such as `ly2xxx/yang_film_studio`, the fourth for",
+        "line": 3
+      }
+    ],
+    "support": "yes"
+  },
+  "traveller": {
+    "name": "a request",
+    "look": "message",
+    "evidence": [
+      {
+        "path": "README.md",
+        "quote": "when you ask it to set a repository",
+        "line": 24
+      }
+    ],
+    "support": "unclear"
+  },
+  "parts": [
+    {
+      "id": "setup",
+      "label": "Setup skill",
+      "plain": "Checks a repository is ready and adds what is missing.",
+      "dev": "Checks or adds caller workflows, labels, secrets guidance and Actions settings.",
+      "look": "desk",
+      "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+          "quote": "Make a repository ready for vdlc runs, and add what is missing.",
+          "line": 3
+        }
+      ],
+      "support": "unclear"
+    },
+    {
+      "id": "book",
+      "label": "Book skill",
+      "plain": "Guides Claude through making and checking a picture book.",
+      "dev": "Starts, follows and quality-checks a VDLC Picture Book run; writes book/qc.md.",
+      "look": "desk",
+      "path": "plugins/vdlc-github/skills/vdlc-github-book/SKILL.md",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-book/SKILL.md",
+          "quote": "Start, follow and report a VDLC Picture Book run",
+          "line": 3
+        }
+      ],
+      "support": "unclear"
+    },
+    {
+      "id": "cartoon",
+      "label": "Cartoon skill",
+      "plain": "Turns a finished picture book into a short talking cartoon.",
+      "dev": "Starts a VDLC Cartoon run, shows added lines and films after /film.",
+      "look": "desk",
+      "path": "plugins/vdlc-github/skills/vdlc-github-cartoon/SKILL.md",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-cartoon/SKILL.md",
+          "quote": "You take one finished picture book to a cartoon",
+          "line": 8
+        }
+      ],
+      "support": "unclear"
+    },
+    {
+      "id": "show",
+      "label": "Show skill",
+      "plain": "Runs a daily cartoon stand-up set from one news story.",
+      "dev": "Starts a daily show episode or picked story; follows six stages.",
+      "look": "desk",
+      "path": "plugins/vdlc-github/skills/vdlc-github-show/SKILL.md",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-show/SKILL.md",
+          "quote": "You start, follow and report one episode of a **daily show** in a studio",
+          "line": 8
+        }
+      ],
+      "support": "unclear"
+    },
+    {
+      "id": "explain",
+      "label": "Explain skill",
+      "plain": "Makes a page and two films explaining a repository's code.",
+      "dev": "Starts a code guide, checks map and lines, films on /film.",
+      "look": "desk",
+      "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "You take one repository to a guide of how it works:",
+          "line": 8
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "caller",
+      "label": "Explain caller",
+      "plain": "Starts a code guide in any repository.",
+      "dev": "Caller workflow for VDLC Explain; dispatches or issue/comment calls engine.",
+      "look": "machine",
+      "path": ".github/workflows/vdlc-explain.yml",
+      "outside": false,
+      "evidence": [
+        {
+          "path": ".github/workflows/vdlc-explain.yml",
+          "quote": "Caller for the VDLC Explain engine.",
+          "line": 1
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "engines",
+      "label": "VDLC engines",
+      "plain": "Does the actual making for books, cartoons, shows and guides.",
+      "dev": "External reusable workflows in ly2xxx/.vdlc-films and .vdlc-shows.",
+      "look": "cloud",
+      "path": "",
+      "outside": true,
+      "evidence": [
+        {
+          "path": "README.md",
+          "quote": "| **Engine**: the code that GitHub Actions runs | [`ly2xxx/.vdlc-films`](https://github.com/ly2xxx/.vdlc-films) | the same, with the voices of `.vdlc-shows` | [`ly2xxx/.vdlc-shows`](https://github.com/ly2xxx/.vdlc-shows) | [`ly2xxx/.vdlc-films`](https://github.com/ly2xxx/.vdlc-films), with the voices of `.vdlc-shows` |",
+          "line": 20
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "cloud",
+      "label": "Cloud models",
+      "plain": "Writes words and draws or checks pictures for the runs.",
+      "dev": "Ollama writes/checks text; Gemini draws paid pictures when a key is present.",
+      "look": "cloud",
+      "path": "",
+      "outside": true,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-book/SKILL.md",
+          "quote": "the work: Ollama reads the sketches and writes the script, Gemini (or the sketch",
+          "line": 14
+        },
+        {
+          "path": "README.md",
+          "quote": "With the key, Gemini draws the reference sheets and pictures (paid), and",
+          "line": 55
+        },
+        {
+          "path": "README.md",
+          "quote": "Ollama Cloud checks them against the sheets. Choose per run with the",
+          "line": 56
+        }
+      ],
+      "support": "yes"
+    }
+  ],
+  "links": [],
+  "journey": [],
+  "decisions": [
+    {
+      "at": "book",
+      "who": "person",
+      "question": "Approve the book review gate?",
+      "yes": "run continues past the gate",
+      "no": "run stops at the gate",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-book/SKILL.md",
+          "quote": "approve or reject. Don't approve it yourself.",
+          "line": 98
+        }
+      ],
+      "support": "unclear"
+    },
+    {
+      "at": "cartoon",
+      "who": "person",
+      "question": "Start filming the cartoon?",
+      "yes": "voices recorded and film made",
+      "no": "added lines wait for changes",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-cartoon/SKILL.md",
+          "quote": "When the author says the lines are right, comment `/film` on the pull request (or dispatch",
+          "line": 155
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "at": "explain",
+      "who": "person",
+      "question": "Are the map and lines true?",
+      "yes": "film the guide on /film",
+      "no": "correct map and lines first",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "**The owner decides twice**: whether the map and the lines are true, and whether to merge. You never",
+          "line": 19
+        }
+      ],
+      "support": "yes"
+    }
+  ],
+  "start": {
+    "run": {
+      "text": "/plugin marketplace add ly2xxx/vdlc-plugin /plugin install vdlc-github@vdlc",
+      "evidence": [
+        {
+          "path": "README.md",
+          "quote": "/plugin marketplace add ly2xxx/vdlc-plugin",
+          "line": 44
+        },
+        {
+          "path": "README.md",
+          "quote": "/plugin install vdlc-github@vdlc",
+          "line": 45
+        }
+      ],
+      "support": "yes"
+    },
+    "test": {
+      "text": "pip install -q pytest && python -m pytest -q",
+      "evidence": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "quote": "pip install -q pytest && python -m pytest -q",
+          "line": 24
+        }
+      ],
+      "support": "yes"
+    },
+    "change_here": {
+      "text": "Change a book-run instruction in plugins/vdlc-github/skills/vdlc-github-book/SKILL.md.",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-book/SKILL.md",
+          "quote": "Start, follow and report a VDLC Picture Book run",
+          "line": 3
+        }
+      ],
+      "support": "yes"
+    },
+    "rule": {
+      "text": "Changes to how episodes, books, cartoons or guides are made belong in an engine, not here.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "quote": "A change to how episodes, books, cartoons or guides are made is therefore a change in an",
+          "line": 26
+        },
+        {
+          "path": "README.md",
+          "quote": "engine, not here.",
+          "line": 27
+        }
+      ],
+      "support": "yes"
+    },
+    "read_first": [
+      "README.md",
+      "plugins/vdlc-github/.claude-plugin/plugin.json",
+      "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md"
+    ]
+  },
+  "words": [
+    {
+      "term": "VDLC",
+      "plain": "The video-making system for picture books, cartoons, shows and guides."
+    },
+    {
+      "term": "skill",
+      "plain": "Instructions Claude follows for one kind of task."
+    },
+    {
+      "term": "caller",
+      "plain": "A short workflow that starts another repository's workflow."
+    },
+    {
+      "term": "engine",
+      "plain": "The outside code that does the actual making."
+    },
+    {
+      "term": "review gate",
+      "plain": "A stop where a person approves or rejects the work."
+    },
+    {
+      "term": "pull request",
+      "plain": "A place to review and merge proposed changes."
+    },
+    {
+      "term": "sketch draft",
+      "plain": "A free book run that uses sketches instead of paid pictures."
+    },
+    {
+      "term": "QC",
+      "plain": "Quality control: checking the book's pages and words."
+    }
+  ],
+  "left_out": []
+}
