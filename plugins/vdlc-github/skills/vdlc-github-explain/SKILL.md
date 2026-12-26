@@ -114,6 +114,17 @@ python -m vdlc_explain check && python -m vdlc_explain page     # check says wha
 Commit `docs/explain` to `explain/guide` as `explain: correct the map`. The lines still tell the old map: follow with
 `/lines` and what changed, or `/line` for each.
 
+The first draft often leaves out a second product that the README names, and its lines can be clipped or dull. When one `/map`
+and one `/lines` haven't mended that, write the words yourself, as you would say them to the owner: in `docs/explain/everyone.json`
+and `developer.json` change `text`, and `from` to the claims it tells; a joke has none. The numbers run on from the first film to the
+second. Check them, commit both, then make one small `/line` reply, which writes the pull request's text and the stills again:
+
+```bash
+python -c 'from vdlc_explain.lines import check_lines; from vdlc_explain.map import read_map; print(check_lines(".", read_map(".")) or "ok")'
+```
+
+When you may not push to `explain/guide`, open a pull request into it.
+
 A comment holds **only** the reply. Wait for the answer to one before the next: the numbers may have changed. Only an
 owner, a member or a collaborator is heard.
 
