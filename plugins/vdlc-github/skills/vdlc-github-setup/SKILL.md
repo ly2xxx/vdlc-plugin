@@ -1,14 +1,16 @@
 ---
 name: vdlc-github-setup
-description: Check that a studio repository (default ly2xxx/yang_film_studio) is ready for picture books, cartoons, daily shows or any of them, and add what can be added. Books and cartoons use workflows from ly2xxx/.vdlc-films (a thin caller and a label each); shows use the daily show workflow from ly2xxx/.vdlc-shows (the show's folder and its own workflow). Then walk the user through the steps only they can do (OLLAMA_API_KEY and the optional secrets, the vdlc-review environment for books, the Actions setting that lets a workflow open pull requests), with direct links. Safe to run again; it changes only what is missing. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up cartoons", "add a daily show", "is my show ready", or when vdlc-github-book, vdlc-github-cartoon or vdlc-github-show finds the workflow or a secret missing.
+description: Make a repository ready for vdlc runs, and add what is missing. In a studio (default ly2xxx/yang_film_studio), that is picture books and cartoons with workflows from ly2xxx/.vdlc-films, daily shows with ly2xxx/.vdlc-shows. In any repository the user can write to, it is a cartoon guide that explains its code (one caller and a label; no studio needed). Then walk the user through what only they can do (OLLAMA_API_KEY and optional secrets, the vdlc-review environment for books, the Actions setting that lets a workflow open pull requests), with direct links. Safe to run again. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up cartoons", "add a daily show", "is my show ready", "set this repository up to be explained", "prepare a code guide", or when vdlc-github-book, vdlc-github-cartoon, vdlc-github-show or vdlc-github-explain finds the workflow or a secret missing.
 ---
 
 # VDLC GitHub setup
 
-**First, films, cartoons, shows or several?** Take it from the request ("add a daily show",
-"set up a films repo"); if it doesn't say, ask once. Films: steps 1 to 5. Cartoons of
-finished books: "Cartoons" below, after the films. Shows: "Daily shows" below, with the same
-rules. Films and shows don't need each other; a cartoon needs a finished book.
+**First: films, cartoons, shows, or explain this repository?** Take it from the request ("add a
+daily show", "set up a films repo", "explain my project"); if it doesn't say, ask once. Films:
+steps 1 to 5. Cartoons of finished books: "Cartoons" below, after the films. Shows: "Daily
+shows" below, with the same rules. Films and shows don't need each other; a cartoon needs a
+finished book. Explaining a code base needs none of them and works in any repository: go
+straight to "Explain a repository", the last part.
 
 # Films
 
@@ -245,3 +247,67 @@ Check what you can, then list, with links, only what is missing or couldn't be c
 
 Report each show in one line: "ready", "ready, without emails", or "not ready" with what
 blocks it. When one is ready, offer to start an episode with the `vdlc-github-show` skill.
+
+# Explain a repository
+
+A page and two short cartoon films on how a code base works: one for people who don't code, one
+for a developer on the first day. This part is for **any repository the user can write to**. It
+needs no studio, no `cards/` or `films/`, no `vdlc-review` environment and no `GEMINI_API_KEY`.
+For somebody else's project, the user makes a fork and sets that up.
+
+The engine is `ly2xxx/.vdlc-films`; you never change it here. The rules of the films part hold here
+too: never handle a key, check before you change, say what you couldn't check.
+
+| # | What | Who | Needed for |
+| :-- | :-- | :-- | :-- |
+| 1 | `.github/workflows/vdlc-explain.yml` on the default branch, from the engine's `templates/vdlc-explain.yml` | you, after the yes of step A | every run |
+| 2 | The label `vdlc-explain` | you | issue-started runs |
+| 3 | GitHub Actions is on (a fork starts with it off) | **the user** | every run |
+| 4 | Secret `OLLAMA_API_KEY` | **the user** | the map and the words |
+| 5 | "Allow GitHub Actions to create and approve pull requests" | **the user** | the pull request with the guide |
+
+## A. Say what is sent, and get a yes ✋
+
+`gh api repos/<repo> --jq '.visibility,.fork,.default_branch,.permissions.push'`. The default branch
+may have any name. Without `push`, stop and suggest a fork.
+
+Before you add anything, tell the user in two or three sentences: each start sends the README,
+the names of the files and parts of the code to Ollama Cloud, with their key. Files that look
+like secrets are skipped and values that look like keys are hidden; that catches the usual ones,
+not every one.
+
+- **Public repository**: their request to set it up is the yes, once they have been told.
+- **Private or internal repository**: ask plainly whether code of this repository may go to Ollama
+  Cloud, and wait for a clear yes from somebody who may decide that. Only then write
+  `private-ok: true` in the caller. Without it every run refuses. Tell them also that the guide
+  quotes the code, so its films and page are as private as the code.
+
+## B. The caller and the label
+
+```bash
+gh api "repos/<repo>/contents/.github/workflows/vdlc-explain.yml" --jq .path   # there already? leave it as it is
+gh api repos/ly2xxx/.vdlc-films/contents/templates/vdlc-explain.yml -H "Accept: application/vnd.github.raw" > <scratch>/vdlc-explain.yml
+gh api -X PUT "repos/<repo>/contents/.github/workflows/vdlc-explain.yml" \
+  -f message="Add the VDLC Explain caller" -f branch=<default branch> -f content="$(base64 -w0 < <scratch>/vdlc-explain.yml)"
+gh api repos/<repo>/labels/vdlc-explain >/dev/null 2>&1 || \
+  gh api repos/<repo>/labels -f name=vdlc-explain -f color=2E7D6B -f description="Start a VDLC Explain run"
+```
+
+Change nothing in the file but `private-ok`, and that only after step A. When the default branch is
+protected, or the PUT is refused, open a pull request with the file; when that is refused too, give the
+user the template's link (`https://github.com/ly2xxx/.vdlc-films/blob/main/templates/vdlc-explain.yml`)
+and the path to save it at. A repository that lints its workflows may need the file's long lines allowed:
+its owner decides that.
+
+## C. What only the user can do, and the report
+
+- Actions: `gh api repos/<repo>/actions/permissions --jq '.enabled,.allowed_actions'`. On a fork they are turned on
+  at `https://github.com/<repo>/actions`. With `selected`, an owner has to allow `ly2xxx/.vdlc-films`.
+- `OLLAMA_API_KEY`, an API key from ollama.com → Settings → Keys. Check its name with
+  `gh api repos/<repo>/actions/secrets --jq '.secrets[].name'`; link:
+  `https://github.com/<repo>/settings/secrets/actions`.
+- The pull request setting: `gh api repos/<repo>/actions/permissions/workflow --jq .can_approve_pull_request_reviews`;
+  link: `https://github.com/<repo>/settings/actions`, under "Workflow permissions".
+
+Report in one line, "ready" or "not ready" with what blocks it, then the list of what is the user's.
+When it is ready, offer to start the guide with the `vdlc-github-explain` skill.

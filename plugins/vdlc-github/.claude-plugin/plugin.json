@@ -1,8 +1,8 @@
 {
   "name": "vdlc-github",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "displayName": "VDLC GitHub",
-  "description": "Drive the picture books, the cartoons and the daily shows of a studio repository from Claude. Films (the VDLC Picture Book workflow): start a run from a film folder, follow its stages and review gates, quality-check the book while the run waits (story, page layout, small text fixes, a shared character kit for the Cast page, SVG illustrations, notes for the author, a qc.md report), report the summary, the book PDF, the silent animatic and the pull request, saying plainly when a run is a free sketch draft, and apply the author's answers to the open questions. Cartoons (the VDLC Cartoon workflow): turn a finished book into a film with a narrator, talking characters, sounds and captions, show the author the few added lines, change them as they wish, improve the acting, and film it when they say so. Shows (a daily cartoon stand-up set about one news story): start the day's episode or a picked story, follow its six stages, and report the videos, the script books and the pull request, saying plainly what failed or was skipped. A setup skill checks the repository for films, cartoons and shows, and walks you through the secrets, review environment and Actions setting only you can change.",
+  "description": "Drive the picture books, the cartoons and the daily shows of a studio repository from Claude, and explain the code base of any repository in a short cartoon. Films (the VDLC Picture Book workflow): start a run from a film folder, follow its stages and review gates, quality-check the book while the run waits (story, page layout, small text fixes, a shared character kit for the Cast page, SVG illustrations, notes for the author, a qc.md report), report the summary, the book PDF, the silent animatic and the pull request, saying plainly when a run is a free sketch draft, and apply the author's answers to the open questions. Cartoons (the VDLC Cartoon workflow): turn a finished book into a film with a narrator, talking characters, sounds and captions, show the author the few added lines, change them as they wish, improve the acting, and film it when they say so. Shows (a daily cartoon stand-up set about one news story): start the day's episode or a picked story, follow its six stages, and report the videos, the script books and the pull request, saying plainly what failed or was skipped. Explain (the VDLC Explain workflow): for any repository, make a page and two short films on how it works, one for people who don't code and one for a new developer; check every statement against the code, show the owner the map and the lines, and film it when they say so. A setup skill checks the repository for films, cartoons, shows and guides, and walks you through the secrets, review environment and Actions setting only you can change.",
   "author": {
     "name": "ly2xxx",
     "url": "https://github.com/ly2xxx"
@@ -17,6 +17,8 @@
     "picture-book",
     "cartoon",
     "daily-show",
+    "code-guide",
+    "onboarding",
     "github-actions",
     "ollama",
     "gemini",

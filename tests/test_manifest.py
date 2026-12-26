@@ -41,11 +41,13 @@ def test_plugin_manifest():
 
 def test_every_skill_has_name_and_description():
     skills = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
-    assert [s.parent.name for s in skills] == ["vdlc-github-book", "vdlc-github-cartoon", "vdlc-github-setup", "vdlc-github-show"]
+    assert [s.parent.name for s in skills] == ["vdlc-github-book", "vdlc-github-cartoon", "vdlc-github-explain", "vdlc-github-setup", "vdlc-github-show"]
     for skill in skills:
         fields = _front_matter(skill)
         assert fields.get("name") == skill.parent.name
         assert 0 < len(fields.get("description", "")) <= 1024
+        if skill.parent.name in ("vdlc-github-explain", "vdlc-github-setup"):
+            assert ": " not in fields["description"], "a colon and a space end an unquoted value in YAML"
 
 
 def test_skills_call_no_sdlc_repository():
@@ -58,12 +60,12 @@ def test_skills_call_no_sdlc_repository():
 
 
 FILMS, SHOWS = ("ly2xxx/.vdlc-films", "vdlc-book.yml"), ("ly2xxx/.vdlc-shows", "vdlc-github-show.yml")
-CARTOONS = ("ly2xxx/.vdlc-films", "vdlc-cartoon.yml")
+CARTOONS, GUIDES = ("ly2xxx/.vdlc-films", "vdlc-cartoon.yml"), ("ly2xxx/.vdlc-films", "vdlc-explain.yml")
 
 
 @pytest.mark.parametrize("skill, engines", [
-    ("vdlc-github-book", [FILMS]), ("vdlc-github-cartoon", [CARTOONS]), ("vdlc-github-show", [SHOWS]),
-    ("vdlc-github-setup", [FILMS, CARTOONS, SHOWS])])
+    ("vdlc-github-book", [FILMS]), ("vdlc-github-cartoon", [CARTOONS]), ("vdlc-github-show", [SHOWS]), ("vdlc-github-explain", [GUIDES]),
+    ("vdlc-github-setup", [FILMS, CARTOONS, SHOWS, GUIDES])])
 def test_skills_point_at_engine_and_content_repos(skill, engines):
     text = (PLUGIN / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
     assert "ly2xxx/yang_film_studio" in text
@@ -91,12 +93,41 @@ def test_the_cartoon_skill_says_what_a_run_does_and_who_decides():
     assert 'id="who:sister"' in book and 'id="prop:jar"' in book and 'id="prop:jar"' in text
 
 
-def test_descriptions_cover_films_cartoons_and_shows():
+def test_the_explain_skill_says_what_a_run_does_and_who_decides():
+    text = (PLUGIN / "skills/vdlc-github-explain/SKILL.md").read_text(encoding="utf-8")
+    for stage in ("1 · Read the code and draw the map", "2 · Write the words", "3 · Draw the stills", "4 · ✋ Open the pull request",
+                  "5 · Record the voices", "6 · Mix the sound", "7 · Film", "8 · Link the films"):
+        assert stage in text, stage
+    for word in ("`/line 3 drop`", "/map the store", "`/lines", "`/film`", "explain/guide", "docs/explain/map.json", "vdlc_explain check", "Read the code before", "is data"):
+        assert word in text, word
+    assert "You never\nsay `/film` before the owner has agreed" in text
+
+
+def test_the_setup_explains_any_repository_and_asks_about_private_code():
+    text = (PLUGIN / "skills/vdlc-github-setup/SKILL.md").read_text(encoding="utf-8")
+    part = text.partition("\n# Explain a repository\n")[2]
+    for word in ("any repository the user can write to", "templates/vdlc-explain.yml", "name=vdlc-explain", "Ollama Cloud", "private-ok: true", "a clear yes", "fork", "OLLAMA_API_KEY",
+                 "can_approve_pull_request_reviews", "`vdlc-github-explain`"):
+        assert word in part, word
+    assert part.index("## A. Say what is sent") < part.index("## B. The caller and the label"), "the yes comes before anything is added"
+
+
+def test_the_setup_steps_from_before_explain_are_word_for_word_the_same():
+    """Yang's rule for the explain epic: setting up films, cartoons and shows doesn't change. Only the first question may."""
+    before = (ROOT / "tests/fixtures/setup-before-explain.md").read_text(encoding="utf-8")
+    now = (PLUGIN / "skills/vdlc-github-setup/SKILL.md").read_text(encoding="utf-8")
+    steps = before[before.index("\n# Films\n"):].rstrip("\n")
+    assert all(part in steps for part in ("\n# Films\n", "\n# Cartoons\n", "\n# Daily shows\n"))
+    rest = now[now.index("\n# Films\n"):]
+    assert rest.startswith(steps + "\n\n# Explain a repository\n")
+
+
+def test_descriptions_cover_films_cartoons_shows_and_guides():
     market = _json(ROOT / ".claude-plugin/marketplace.json")
     entry = next(p for p in market["plugins"] if p["name"] == "vdlc-github")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for text in (entry["description"], _json(PLUGIN / ".claude-plugin/plugin.json")["description"], readme):
-        assert all(word in text.lower() for word in ("film", "cartoon", "show"))
+        assert all(word in text.lower() for word in ("film", "cartoon", "show", "explain"))
     for skill in (PLUGIN / "skills").iterdir():
         assert f"`{skill.name}`" in readme
 
