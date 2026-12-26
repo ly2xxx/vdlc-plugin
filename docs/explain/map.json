@@ -1,0 +1,338 @@
+{
+  "repo": "ly2xxx/vdlc-plugin",
+  "commit": "67832a054714efef2b777309ce3012fb2f672d81",
+  "focus": "",
+  "kind": "tool",
+  "purpose": {
+    "text": "You ask Claude in plain words, and get a book, a cartoon, a comedy show, or a film about your code.",
+    "for_whom": "anybody with a story, a project or a wish",
+    "evidence": [
+      {
+        "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+        "quote": "**First: films, cartoons, shows, or explain this repository?** Take it from the request (\"add a",
+        "line": 8
+      }
+    ],
+    "support": "yes"
+  },
+  "traveller": {
+    "name": "a wish",
+    "look": "message",
+    "evidence": [
+      {
+        "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+        "quote": "**First: films, cartoons, shows, or explain this repository?** Take it from the request (\"add a",
+        "line": 8
+      }
+    ],
+    "support": "yes"
+  },
+  "parts": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "plain": "It makes your project ready, and lists what only you can do.",
+      "dev": "Adds the missing workflow and label, checks what it can, and links the secret and the settings.",
+      "look": "desk",
+      "path": "plugins/vdlc-github/skills/vdlc-github-setup",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+          "quote": "ask the user only for what you can't do, and check before you change anything.",
+          "line": 24
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "explain",
+      "label": "Code guide",
+      "plain": "It explains a project in one page and two short films.",
+      "dev": "Starts the run, checks the map and every line against the code, corrects them, then films.",
+      "look": "screen",
+      "path": "plugins/vdlc-github/skills/vdlc-github-explain",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "- a film for a new developer, about two minutes, with folders, commands and what to read first.",
+          "line": 12
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "book",
+      "label": "Picture book",
+      "plain": "It turns your sketches into an illustrated book.",
+      "dev": "Follows the book run, checks every page while the run waits, and draws characters and panels.",
+      "look": "shelf",
+      "path": "plugins/vdlc-github/skills/vdlc-github-book",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-book/SKILL.md",
+          "quote": "the work: Ollama reads the sketches and writes the script, Gemini (or the sketch",
+          "line": 14
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "cartoon",
+      "label": "Cartoon",
+      "plain": "It makes a finished book move and talk.",
+      "dev": "Shows the author the added lines, plans who looks where, and films on the author's word.",
+      "look": "screen",
+      "path": "plugins/vdlc-github/skills/vdlc-github-cartoon",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-cartoon/SKILL.md",
+          "quote": "The book's own drawings move and talk, and its words are kept word for word; Ollama",
+          "line": 9
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "show",
+      "label": "Daily show",
+      "plain": "It makes a comedy show about the news, every day.",
+      "dev": "Starts or follows an episode, takes a picked story, and reports the videos and script books.",
+      "look": "person",
+      "path": "plugins/vdlc-github/skills/vdlc-github-show",
+      "outside": false,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-show/SKILL.md",
+          "quote": "**GitHub does the work, with or without you.** The show runs on its own hour every",
+          "line": 13
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "yours",
+      "label": "Your project",
+      "plain": "The work runs there, and the result waits there for you.",
+      "dev": "Holds a short caller workflow, the content and the secrets; the run and the pull request are there.",
+      "look": "machine",
+      "path": "",
+      "outside": true,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "`ly2xxx/.vdlc-films`. The branch `explain/guide`, the run and the pull request belong to the",
+          "line": 15
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "films-engine",
+      "label": "Film engine",
+      "plain": "Another project that does the work for books, cartoons and guides.",
+      "dev": "ly2xxx/.vdlc-films: the Python packages and the reusable workflows behind three skills.",
+      "look": "cloud",
+      "path": "",
+      "outside": true,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+          "quote": "- **Engine**: `ly2xxx/.vdlc-films` (formerly `ly2xxx/vdlc-films`). It holds the",
+          "line": 28
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "id": "shows-engine",
+      "label": "Show engine",
+      "plain": "Another project that makes the daily shows.",
+      "dev": "ly2xxx/.vdlc-shows, called by each show at one fixed commit.",
+      "look": "cloud",
+      "path": "",
+      "outside": true,
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-show/SKILL.md",
+          "quote": "the engine's `vdlc-github-show.yml` in `ly2xxx/.vdlc-shows` at one fixed commit; the",
+          "line": 10
+        }
+      ],
+      "support": "yes"
+    }
+  ],
+  "links": [
+    {
+      "from": "setup",
+      "to": "explain",
+      "what": "a project that is ready",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+          "quote": "When it is ready, offer to start the guide with the `vdlc-github-explain` skill.",
+          "line": 318
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "from": "explain",
+      "to": "yours",
+      "what": "start the run",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "If that is refused (Claude Code on the web returns 403), open an **issue**; the label starts the run.",
+          "line": 51
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "from": "book",
+      "to": "cartoon",
+      "what": "a finished book",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-cartoon/SKILL.md",
+          "quote": "without them can't be filmed: make them with the `vdlc-github-book` skill first. A book",
+          "line": 36
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "from": "yours",
+      "to": "films-engine",
+      "what": "please make this",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "The caller `vdlc-explain.yml` in the repository calls the engine's `vdlc-github-explain.yml` in",
+          "line": 14
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "from": "show",
+      "to": "shows-engine",
+      "what": "today's episode, please",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-show/SKILL.md",
+          "quote": "repository. The show's own short workflow (its hour, its form, who may pick) calls",
+          "line": 9
+        }
+      ],
+      "support": "yes"
+    }
+  ],
+  "journey": [
+    "setup",
+    "explain",
+    "yours"
+  ],
+  "decisions": [
+    {
+      "at": "explain",
+      "who": "person",
+      "question": "Is every word true?",
+      "yes": "The films are made.",
+      "no": "The words are changed first.",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "**The owner decides twice**: whether the map and the lines are true, and whether to merge. You never",
+          "line": 19
+        }
+      ],
+      "support": "yes"
+    },
+    {
+      "at": "yours",
+      "who": "person",
+      "question": "Do you want to keep it?",
+      "yes": "You merge it.",
+      "no": "Nothing changes.",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+          "quote": "say `/film` before the owner has agreed to the lines, never merge or close the pull request, and",
+          "line": 20
+        }
+      ],
+      "support": "yes"
+    }
+  ],
+  "start": {
+    "run": {
+      "text": "/plugin marketplace add ly2xxx/vdlc-plugin",
+      "evidence": [
+        {
+          "path": "README.md",
+          "quote": "/plugin marketplace add ly2xxx/vdlc-plugin",
+          "line": 27
+        }
+      ],
+      "support": "yes"
+    },
+    "test": {
+      "text": "python -m pytest -q",
+      "evidence": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "quote": "- run: pip install -q pytest && python -m pytest -q",
+          "line": 24
+        }
+      ],
+      "support": "yes"
+    },
+    "change_here": {
+      "text": "Each skill is one file: skills/name/SKILL.md.",
+      "evidence": [
+        {
+          "path": "tests/test_manifest.py",
+          "quote": "skills = sorted((PLUGIN / \"skills\").glob(\"*/SKILL.md\"))",
+          "line": 43
+        }
+      ],
+      "support": "yes"
+    },
+    "rule": {
+      "text": "How a film is made is changed in the engine, never here.",
+      "evidence": [
+        {
+          "path": "plugins/vdlc-github/skills/vdlc-github-setup/SKILL.md",
+          "quote": "`templates/vdlc-book.yml`. You never change it here.",
+          "line": 31
+        }
+      ],
+      "support": "yes"
+    },
+    "read_first": [
+      "README.md",
+      "plugins/vdlc-github/skills/vdlc-github-explain/SKILL.md",
+      "tests/test_manifest.py"
+    ]
+  },
+  "words": [
+    {
+      "term": "skill",
+      "plain": "written instructions that Claude follows for one kind of job"
+    },
+    {
+      "term": "engine",
+      "plain": "another project whose code does the work"
+    },
+    {
+      "term": "pull request",
+      "plain": "a page where a person looks at new work before it is kept"
+    }
+  ],
+  "left_out": []
+}

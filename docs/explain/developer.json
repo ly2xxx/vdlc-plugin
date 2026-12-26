@@ -1,0 +1,267 @@
+{
+  "film": "developer",
+  "lines": [
+    {
+      "id": 20,
+      "scene": "door",
+      "who": "narrator",
+      "text": "Your first day. This plugin has no engine in it. It has instructions, and Claude follows them.",
+      "mood": "",
+      "from": [
+        "purpose"
+      ],
+      "joke": false
+    },
+    {
+      "id": 21,
+      "scene": "door",
+      "who": "traveller",
+      "text": "I'm a wish. I was told there'd be a genie.",
+      "mood": "happy",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 22,
+      "scene": "belt:1",
+      "who": "narrator",
+      "text": "Setup adds the missing workflow and label. For the rest, it gives you links.",
+      "mood": "",
+      "from": [
+        "part:setup"
+      ],
+      "joke": false
+    },
+    {
+      "id": 23,
+      "scene": "belt:1",
+      "who": "narrator",
+      "text": "Then the code guide starts a run and checks every line against the code.",
+      "mood": "",
+      "from": [
+        "part:explain",
+        "link:setup>explain"
+      ],
+      "joke": false
+    },
+    {
+      "id": 24,
+      "scene": "belt:1",
+      "who": "traveller",
+      "text": "They checked me. I'm only one sentence.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 25,
+      "scene": "gate:1",
+      "who": "narrator",
+      "text": "A person reads the lines. No yes, no film.",
+      "mood": "",
+      "from": [
+        "decision:1"
+      ],
+      "joke": false
+    },
+    {
+      "id": 26,
+      "scene": "gate:1",
+      "who": "traveller",
+      "text": "I practised my innocent face.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 27,
+      "scene": "belt:2",
+      "who": "narrator",
+      "text": "The run, the secrets and the pull request all live in the user's repository. None of it is here.",
+      "mood": "",
+      "from": [
+        "part:yours",
+        "link:explain>yours"
+      ],
+      "joke": false
+    },
+    {
+      "id": 28,
+      "scene": "belt:2",
+      "who": "traveller",
+      "text": "So I'm only passing through.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 29,
+      "scene": "gate:2",
+      "who": "narrator",
+      "text": "The skill never merges. The owner does, or doesn't.",
+      "mood": "",
+      "from": [
+        "decision:2"
+      ],
+      "joke": false
+    },
+    {
+      "id": 30,
+      "scene": "gate:2",
+      "who": "traveller",
+      "text": "I'd merge me.",
+      "mood": "happy",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 31,
+      "scene": "talk:1",
+      "who": "narrator",
+      "text": "Each daily show calls the show engine, at one fixed commit.",
+      "mood": "",
+      "from": [
+        "link:show>shows-engine",
+        "part:shows-engine"
+      ],
+      "joke": false
+    },
+    {
+      "id": 32,
+      "scene": "talk:1",
+      "who": "traveller",
+      "text": "So loyal. I admire that.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 33,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "Every skill has its own folder. You have met setup and the code guide.",
+      "mood": "",
+      "from": [
+        "part:setup",
+        "part:explain"
+      ],
+      "joke": false
+    },
+    {
+      "id": 34,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "For a book, Claude checks every page while the run waits.",
+      "mood": "",
+      "from": [
+        "part:book"
+      ],
+      "joke": false
+    },
+    {
+      "id": 35,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "For a cartoon, the author reads the added lines before it is filmed.",
+      "mood": "",
+      "from": [
+        "part:cartoon"
+      ],
+      "joke": false
+    },
+    {
+      "id": 36,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "And for a show, Claude starts an episode, or follows the one tonight.",
+      "mood": "",
+      "from": [
+        "part:show"
+      ],
+      "joke": false
+    },
+    {
+      "id": 37,
+      "scene": "rooms",
+      "who": "traveller",
+      "text": "So many rooms, and no kitchen.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 38,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "This installs it, and this command runs the tests.",
+      "mood": "",
+      "from": [
+        "start:run",
+        "start:test"
+      ],
+      "joke": false
+    },
+    {
+      "id": 39,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "Read these files first.",
+      "mood": "",
+      "from": [
+        "start:read_first"
+      ],
+      "joke": false
+    },
+    {
+      "id": 40,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "To change what Claude does, change this one file.",
+      "mood": "",
+      "from": [
+        "start:change_here"
+      ],
+      "joke": false
+    },
+    {
+      "id": 41,
+      "scene": "desk",
+      "who": "narrator",
+      "text": "To change how a film is made, go to the engine.",
+      "mood": "",
+      "from": [
+        "start:rule"
+      ],
+      "joke": false
+    },
+    {
+      "id": 42,
+      "scene": "desk",
+      "who": "traveller",
+      "text": "I'd like to change my font.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 43,
+      "scene": "end",
+      "who": "narrator",
+      "text": "A wish goes in, and a pull request comes out. Welcome.",
+      "mood": "",
+      "from": [
+        "purpose"
+      ],
+      "joke": false
+    },
+    {
+      "id": 44,
+      "scene": "end",
+      "who": "traveller",
+      "text": "I've been merged. I feel different.",
+      "mood": "happy",
+      "from": [],
+      "joke": true
+    }
+  ]
+}

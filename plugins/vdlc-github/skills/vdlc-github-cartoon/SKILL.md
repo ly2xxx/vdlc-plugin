@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-cartoon
-description: Turn a finished picture book of a studio repository (default ly2xxx/yang_film_studio) into a cartoon film with a narrator, talking characters, sounds and captions, through the VDLC Cartoon workflow, which calls the engine in ly2xxx/.vdlc-films. Starts the run, shows the author the few added lines and changes them as they wish, improves the names and the acting before filming, starts the film when the author says so, follows the eight stages, watches the result and reports the video and the pull request. Use for "vdlc-github-cartoon", "make a cartoon of the Field Snail", "turn the book into a film", "animate 002-field-snail", "change line 3 of the cartoon", "make Mum funnier in the cartoon", "film the cartoon", "where is the cartoon's video", "why did the cartoon fail". To make the book itself use vdlc-github-book; for the daily stand-up shows use vdlc-github-show.
+description: Turn a finished picture book into a cartoon film of about two minutes, with a narrator, talking characters, sounds and captions, through the VDLC Cartoon workflow in the user's films repository. Shows the author the few added lines and changes them as they wish, improves who is who and what moves, films only when the author says so, watches the result and reports the video and the pull request. Use for "vdlc-github-cartoon", "make a cartoon of the Field Snail", "turn the book into a film", "animate my picture book", "change line 3 of the cartoon", "make Mum funnier in the cartoon", "film the cartoon", "where is the cartoon's video", "why did the cartoon fail". To make the book first use vdlc-github-book; for daily stand-up shows use vdlc-github-show; for a film about a code base use vdlc-github-explain.
 ---
 
 # VDLC GitHub cartoon
@@ -25,8 +25,11 @@ you**: without you the film is only plainer (step 4).
 
 ## 0. Check the ground
 
-1. The repository: the user names it, else `ly2xxx/yang_film_studio`. The film is a folder
-   in `films/` (`002-field-snail`); from a title, find it with
+1. The repository: the one the user names, else the one this session works on when it has `films/`.
+   Else the author's own studio, `ly2xxx/yang_film_studio`, but only when
+   `gh api repos/ly2xxx/yang_film_studio --jq .permissions.push` says `true`. Otherwise ask; offer
+   `vdlc-github-setup` to somebody who has no studio yet.
+   The film is a folder in `films/` (`002-field-snail`); from a title, find it with
    `gh api repos/<repo>/contents/films --jq '.[].name'`.
 2. The book must be finished **on the default branch**: `films/<film>/book/script.json` and
    an `illustrations/<panel>.svg` for every panel. The film moves these drawings, so a book

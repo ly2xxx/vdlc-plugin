@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-show
-description: Start, follow and report an episode of a daily cartoon stand-up show in a studio repository (default ly2xxx/yang_film_studio, with Bounce Back for sports and Safe Mode for technology), whose workflow calls the engine in ly2xxx/.vdlc-shows. Lists the day's stories, starts the day's run or a picked story with a language and a note for the jokes, follows the six stages, and reports the videos, the script books and the pull request, with the names a person must check, saying plainly what failed or was skipped. Use for "vdlc-github-show", "make today's episode", "run Bounce Back", "pick story 2 for Safe Mode", "/pick 2 chinese", "what are today's stories", "how is tonight's show going", "why did the show fail", "where is the episode's video". For films and picture books use vdlc-github-book.
+description: Start, follow and report an episode of a daily cartoon stand-up show, where an invented host jokes about one real news story of the day, made by a workflow in the user's own repository. Lists the day's stories, starts the day's run or a picked story with a language (English or Chinese) and a note for the jokes, follows the six stages, and reports the videos, the script books and the pull request, with the names a person must check, saying plainly what failed or was skipped. Use for "vdlc-github-show", "make today's episode", "run Bounce Back", "pick story 2 for Safe Mode", "/pick 2 chinese", "what are today's stories", "how is tonight's show going", "why did the show fail", "where is the episode's video". To create a new show use vdlc-github-setup; for picture books use vdlc-github-book.
 ---
 
 # VDLC GitHub show
@@ -24,7 +24,10 @@ close a pull request, or say a stage passed unless its job says so.
 
 ## 0. Find the show
 
-1. The repository: the user names it, else `ly2xxx/yang_film_studio`.
+1. The repository: the one the user names, else the one this session works on when it has `shows/`.
+   Else the author's own studio, `ly2xxx/yang_film_studio`, but only when
+   `gh api repos/ly2xxx/yang_film_studio --jq .permissions.push` says `true`. Otherwise ask; offer
+   `vdlc-github-setup` to somebody who has no studio yet.
 2. Its shows are the workflows that call the engine. Read them on the default branch:
 
    ```bash

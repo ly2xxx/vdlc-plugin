@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-setup
-description: Make a repository ready for vdlc runs, and add what is missing. In a studio (default ly2xxx/yang_film_studio), that is picture books and cartoons with workflows from ly2xxx/.vdlc-films, daily shows with ly2xxx/.vdlc-shows. In any repository the user can write to, it is a cartoon guide that explains its code (one caller and a label; no studio needed). Then walk the user through what only they can do (OLLAMA_API_KEY and optional secrets, the vdlc-review environment for books, the Actions setting that lets a workflow open pull requests), with direct links. Safe to run again. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "is my film studio ready for a run", "set up cartoons", "add a daily show", "is my show ready", "set this repository up to be explained", "prepare a code guide", or when vdlc-github-book, vdlc-github-cartoon, vdlc-github-show or vdlc-github-explain finds the workflow or a secret missing.
+description: Make a GitHub repository ready for the vdlc skills, and add only what is missing. Any repository can be prepared to have its code explained in a page and two cartoon films; a studio repository can be prepared for picture books, cartoons and daily shows. Checks what is there, adds the workflow and label, and gives direct links for the steps only the user can do (the OLLAMA_API_KEY secret, optional keys, reviewers, the setting that lets a workflow open pull requests). Never asks for a key. Safe to run again. Use for "vdlc-github-setup", "set up vdlc", "check my vdlc setup", "set this repository up to be explained", "prepare a code guide", "set up a films repository", "is my film studio ready for a run", "set up cartoons", "add a daily show", "is my show ready", or when vdlc-github-book, vdlc-github-cartoon, vdlc-github-show or vdlc-github-explain finds the workflow or a secret missing.
 ---
 
 # VDLC GitHub setup
@@ -11,6 +11,11 @@ steps 1 to 5. Cartoons of finished books: "Cartoons" below, after the films. Sho
 shows" below, with the same rules. Films and shows don't need each other; a cartoon needs a
 finished book. Explaining a code base needs none of them and works in any repository: go
 straight to "Explain a repository", the last part.
+
+**Which repository?** The one the user names, else the one this session works on; else ask. Where
+a step below says "default `ly2xxx/yang_film_studio`", that is the author's own studio: take it only
+when `gh api repos/ly2xxx/yang_film_studio --jq .permissions.push` says `true`, and never for
+somebody else. A user without a studio may use any repository of their own, also a new one.
 
 # Films
 

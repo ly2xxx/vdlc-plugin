@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-explain
-description: Explain a repository's code base in pictures, with a page and two short cartoon films, one for people who don't code and one for a developer on the first day, made by the VDLC Explain workflow, which calls the engine in ly2xxx/.vdlc-films. Works in any repository set up for it, not only a studio. Starts the run, reads the code itself and checks every statement of the map against it, shows the owner the map and the lines in plain words, corrects them, films when the owner says so, watches the films and reports them. Use for "vdlc-github-explain", "explain this repository", "explain my code base to non-technical people", "make an onboarding video for new developers", "make a how it works video of this repo", "a cartoon that explains my project", "change line 3 of the guide", "film the guide", "is the guide still up to date", "why did the guide fail". For a cartoon of a picture book use vdlc-github-cartoon; to prepare a repository use vdlc-github-setup.
+description: Explain any repository's code base, with a page and two short cartoon films, one of about a minute for people who don't code and one of about two minutes for a developer on the first day, made by the VDLC Explain workflow in that repository. Reads the code itself, checks every statement against it, shows the owner the words in plain language, corrects them, films when the owner says so, and reports the films. Use for "vdlc-github-explain", "explain this repository", "explain my code base to non-technical people", "make an onboarding video for new developers", "make a how it works video of this repo", "a cartoon that explains my project", "change line 3 of the guide", "film the guide", "is the guide still up to date", "why did the guide fail". For a cartoon of a picture book use vdlc-github-cartoon; to prepare a repository use vdlc-github-setup.
 ---
 
 # VDLC GitHub explain
@@ -113,6 +113,17 @@ python -m vdlc_explain check && python -m vdlc_explain page     # check says wha
 
 Commit `docs/explain` to `explain/guide` as `explain: correct the map`. The lines still tell the old map: follow with
 `/lines` and what changed, or `/line` for each.
+
+The first draft often leaves out a second product that the README names, and its lines can be clipped or dull. When one `/map`
+and one `/lines` haven't mended that, write the words yourself, as you would say them to the owner: in `docs/explain/everyone.json`
+and `developer.json` change `text`, and `from` to the claims it tells; a joke has none. The numbers run on from the first film to the
+second. Check them, commit both, then make one small `/line` reply, which writes the pull request's text and the stills again:
+
+```bash
+python -c 'from vdlc_explain.lines import check_lines; from vdlc_explain.map import read_map; print(check_lines(".", read_map(".")) or "ok")'
+```
+
+When you may not push to `explain/guide`, open a pull request into it.
 
 A comment holds **only** the reply. Wait for the answer to one before the next: the numbers may have changed. Only an
 owner, a member or a collaborator is heard.
