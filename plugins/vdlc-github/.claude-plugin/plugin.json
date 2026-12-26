@@ -1,6 +1,6 @@
 {
   "name": "vdlc-github",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "displayName": "VDLC GitHub",
   "description": "Ask Claude for a picture book, a cartoon, a daily comedy show, or a film that explains your code. Explain: any repository's code becomes a page and two short cartoon films, one for people who don't code and one for a new developer, every statement checked against the code. Books: sketches or notes become an illustrated PDF. Cartoons: a finished book becomes a film with voices, sounds and captions. Shows: an invented host jokes about one news story, every day. The work runs on GitHub Actions in your own repository, and every result is a pull request for you to review. A setup skill adds what is missing and lists what only you can do. Needs an Ollama Cloud API key.",
   "author": {

@@ -60,6 +60,8 @@ You enter keys on GitHub's own page. Claude never asks for one and never sees it
 - **Your material goes to the model.** Ollama Cloud gets the sketches of a book, the news of a show, or the README, file names and
   parts of the code of a guide. With a Gemini key, Google gets a book's scenes too. Files that look like secrets are left out, but no filter catches everything.
 - **A private repository is refused** by a guide run until its owner allows it in the workflow file.
+- **Every run reports your repository's name.** It sends `owner/repo` and the word `vdlc`, and nothing else, to a usage endpoint of the
+  author, also for a private repository. It is a condition of use and can't be turned off: see [Usage tracking](LICENSING.md#usage-tracking).
 - **Check a guide before you share it.** Every statement comes with a quote from your code, but the first draft can miss what
   matters most or sound flat. That is why Claude reads the code too, and why you have the last word.
 
@@ -135,4 +137,5 @@ Ask Claude: "why did it fail?" Each skill knows the usual reasons. The most comm
 
 ## Licence
 
-[PolyForm Noncommercial 1.0.0](LICENSE): free for any noncommercial use.
+[PolyForm Noncommercial 1.0.0](LICENSE): free for any noncommercial use. By running a workflow you accept its
+[usage tracking](LICENSING.md#usage-tracking).

@@ -17,6 +17,13 @@ a step below says "default `ly2xxx/yang_film_studio`", that is the author's own 
 when `gh api repos/ly2xxx/yang_film_studio --jq .permissions.push` says `true`, and never for
 somebody else. A user without a studio may use any repository of their own, also a new one.
 
+**Before you add a workflow, say what its runs report.** On every path, films, cartoons, shows and
+explain, tell the user once, in a sentence or two: every run sends this repository's name
+(`owner/repo`) and the word `vdlc`, and nothing else, to a usage endpoint run by the plugin's author.
+It is a condition of use and can't be turned off; for a private repository, say that its name is sent
+too. Link https://github.com/ly2xxx/vdlc-plugin/blob/main/LICENSING.md#usage-tracking. If they don't
+agree, stop and add nothing. Skip this when the workflow is already there.
+
 # Films
 
 You make one films **content** repository ready for the **VDLC Picture Book**
