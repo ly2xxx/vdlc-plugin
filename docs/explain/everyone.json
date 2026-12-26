@@ -5,8 +5,8 @@
       "id": 1,
       "scene": "door",
       "who": "narrator",
-      "text": "A request arrives for picture books, cartoons, shows and guides.",
-      "mood": "deadpan",
+      "text": "Somebody has a wish: a book, a cartoon, a show, a film.",
+      "mood": "",
       "from": [
         "purpose",
         "traveller"
@@ -17,132 +17,182 @@
       "id": 2,
       "scene": "door",
       "who": "traveller",
-      "text": "I asked for a cat and got a hallway.",
-      "mood": "deadpan",
+      "text": "That's me. I'm a big one.",
+      "mood": "happy",
       "from": [],
       "joke": true
     },
     {
       "id": 3,
-      "scene": "gate:1",
+      "scene": "belt:1",
       "who": "narrator",
-      "text": "At the book gate, a person approves the book and lets the work continue. If not, it stops.",
-      "mood": "deadpan",
+      "text": "You say it to Claude. First, your project is made ready.",
+      "mood": "",
       "from": [
-        "decision:1"
+        "part:setup",
+        "link:setup>explain"
       ],
       "joke": false
     },
     {
       "id": 4,
-      "scene": "gate:1",
+      "scene": "belt:1",
       "who": "traveller",
-      "text": "My best page is still blank.",
+      "text": "Do I need a passport?",
       "mood": "deadpan",
       "from": [],
       "joke": true
     },
     {
       "id": 5,
-      "scene": "gate:2",
+      "scene": "belt:1",
       "who": "narrator",
-      "text": "At the cartoon gate, a person starts filming. That records voices and makes the film, and otherwise lines wait.",
-      "mood": "deadpan",
-      "from": [
-        "decision:2"
-      ],
-      "joke": false
-    },
-    {
-      "id": 6,
-      "scene": "gate:2",
-      "who": "traveller",
-      "text": "The microphone is bigger than my face.",
-      "mood": "deadpan",
-      "from": [],
-      "joke": true
-    },
-    {
-      "id": 7,
-      "scene": "gate:3",
-      "who": "narrator",
-      "text": "At the explain gate, a person judges the map and lines. If true, the guide is filmed, and if not, both are fixed.",
-      "mood": "deadpan",
-      "from": [
-        "decision:3"
-      ],
-      "joke": false
-    },
-    {
-      "id": 8,
-      "scene": "gate:3",
-      "who": "traveller",
-      "text": "Maps make me dizzy.",
-      "mood": "deadpan",
-      "from": [],
-      "joke": true
-    },
-    {
-      "id": 9,
-      "scene": "rooms",
-      "who": "narrator",
-      "text": "The setup room adds what is missing. The book room guides a book.",
-      "mood": "deadpan",
-      "from": [
-        "part:setup",
-        "part:book"
-      ],
-      "joke": false
-    },
-    {
-      "id": 10,
-      "scene": "rooms",
-      "who": "narrator",
-      "text": "The cartoon room turns a book into a talking cartoon. The show room runs a daily cartoon.",
-      "mood": "deadpan",
-      "from": [
-        "part:cartoon",
-        "part:show"
-      ],
-      "joke": false
-    },
-    {
-      "id": 11,
-      "scene": "rooms",
-      "who": "narrator",
-      "text": "The explain room makes a page and two films.",
-      "mood": "deadpan",
+      "text": "Then it is explained, in a page and two short films.",
+      "mood": "",
       "from": [
         "part:explain"
       ],
       "joke": false
     },
     {
-      "id": 12,
-      "scene": "rooms",
+      "id": 6,
+      "scene": "belt:1",
       "who": "traveller",
-      "text": "These rooms have many doors.",
+      "text": "I came in as one sentence!",
+      "mood": "excited",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 7,
+      "scene": "gate:1",
+      "who": "narrator",
+      "text": "But then it stops. You read every word, and only you say yes.",
+      "mood": "",
+      "from": [
+        "decision:1"
+      ],
+      "joke": false
+    },
+    {
+      "id": 8,
+      "scene": "gate:1",
+      "who": "traveller",
+      "text": "Take your time. I'm only sweating.",
+      "mood": "shock",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 9,
+      "scene": "belt:2",
+      "who": "narrator",
+      "text": "Nothing runs in here. It runs in your project, and waits there.",
+      "mood": "",
+      "from": [
+        "part:yours",
+        "link:explain>yours"
+      ],
+      "joke": false
+    },
+    {
+      "id": 10,
+      "scene": "belt:2",
+      "who": "traveller",
+      "text": "Home at last.",
+      "mood": "happy",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 11,
+      "scene": "gate:2",
+      "who": "narrator",
+      "text": "Like it? Keep it. If not, nothing changes.",
+      "mood": "",
+      "from": [
+        "decision:2"
+      ],
+      "joke": false
+    },
+    {
+      "id": 12,
+      "scene": "gate:2",
+      "who": "traveller",
+      "text": "No pressure. A little pressure.",
       "mood": "deadpan",
       "from": [],
       "joke": true
     },
     {
       "id": 13,
-      "scene": "end",
+      "scene": "talk:1",
       "who": "narrator",
-      "text": "The request comes out.",
-      "mood": "deadpan",
+      "text": "There is a daily comedy show, too. Another project makes it.",
+      "mood": "",
       "from": [
-        "traveller"
+        "link:show>shows-engine",
+        "part:shows-engine"
       ],
       "joke": false
     },
     {
       "id": 14,
+      "scene": "talk:1",
+      "who": "traveller",
+      "text": "It never lets me tell the jokes.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 15,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "Your sketches can become a picture book.",
+      "mood": "",
+      "from": [
+        "part:book"
+      ],
+      "joke": false
+    },
+    {
+      "id": 16,
+      "scene": "rooms",
+      "who": "narrator",
+      "text": "A finished book can learn to move and talk.",
+      "mood": "",
+      "from": [
+        "part:cartoon"
+      ],
+      "joke": false
+    },
+    {
+      "id": 17,
+      "scene": "rooms",
+      "who": "traveller",
+      "text": "I knew a book like that. Never stopped.",
+      "mood": "deadpan",
+      "from": [],
+      "joke": true
+    },
+    {
+      "id": 18,
+      "scene": "end",
+      "who": "narrator",
+      "text": "One wish in, something to watch or read out.",
+      "mood": "",
+      "from": [
+        "purpose"
+      ],
+      "joke": false
+    },
+    {
+      "id": 19,
       "scene": "end",
       "who": "traveller",
-      "text": "This face is ready.",
-      "mood": "happy",
+      "text": "Granted!",
+      "mood": "excited",
       "from": [],
       "joke": true
     }

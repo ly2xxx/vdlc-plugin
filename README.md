@@ -3,9 +3,13 @@
 A plugin for [Claude Code](https://code.claude.com/docs). You ask in plain words, GitHub Actions does the work in your own
 repository, and you get a pull request to look at. Nothing is merged or made public until you say so.
 
+[![A cartoon speech bubble with a face stands in front of a house named vdlc-plugin](docs/explain/film.jpg)](docs/explain/vdlc-plugin-for-everyone.mp4)
+
+**[Watch how it works](docs/explain/vdlc-plugin-for-everyone.mp4)** (1:15, with sound). Made with the plugin's own explain skill.
+
 | You have | You say | You get | Skill |
 | :-- | :-- | :-- | :-- |
-| A code base that nobody understands yet | "Explain this repository" | A page with a diagram, and two short cartoon films: one for people who don't code, one for a new developer | `vdlc-github-explain` |
+| A code base that others should understand | "Explain this repository" | A page with a diagram, and two short cartoon films: one for people who don't code, one for a new developer | `vdlc-github-explain` |
 | A story as sketches or notes | "Make the picture book of my-story" | An illustrated book as a PDF | `vdlc-github-book` |
 | A finished picture book | "Make a cartoon of it" | A film of about two minutes, with voices, sounds and captions | `vdlc-github-cartoon` |
 | A subject you follow in the news | "Make today's episode" | A stand-up set by a cartoon host, two to three minutes, every day | `vdlc-github-show` |
@@ -50,10 +54,11 @@ You enter keys on GitHub's own page. Claude never asks for one and never sees it
 
 ## What you decide, and what is sent
 
-- **You read before anything is recorded.** Films and cartoons wait for your `/film`. Books stop at each step for the reviewers you name.
+- **You read the words first.** Guides and cartoons are filmed only after your `/film`. Books stop at each step for the reviewers you
+  name. A daily show is different: it films first, and you review the finished episode.
 - **You merge.** Every result is a pull request. No skill merges or closes one, and no skill makes a video public.
 - **Your material goes to the model.** Ollama Cloud gets the sketches of a book, the news of a show, or the README, file names and
-  parts of the code of a guide. Files that look like secrets are left out, but no filter catches everything.
+  parts of the code of a guide. With a Gemini key, Google gets a book's scenes too. Files that look like secrets are left out, but no filter catches everything.
 - **A private repository is refused** by a guide run until its owner allows it in the workflow file.
 - **Check a guide before you share it.** Every statement comes with a quote from your code, but the first draft can miss what
   matters most or sound flat. That is why Claude reads the code too, and why you have the last word.
@@ -120,7 +125,7 @@ flowchart LR
 The plugin holds no pipeline code, only instructions that Claude follows. The work runs on GitHub, so a run goes on when you
 close Claude, and a daily show needs neither Claude nor the plugin.
 
-New here to change something? [CI](.github/workflows/ci.yml) runs `python -m pytest -q`, which checks the manifests and what each skill
+New here to change something? Read [how this repository works](docs/explain/README.md) first. [CI](.github/workflows/ci.yml) runs `python -m pytest -q`, which checks the manifests and what each skill
 promises. How a book, a film or a show is made is changed in its engine, not here.
 
 ## Something went wrong?
