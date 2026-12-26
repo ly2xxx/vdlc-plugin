@@ -9,7 +9,7 @@
     {
       "name": "vdlc-github",
       "source": "./plugins/vdlc-github",
-      "description": "Films: start, follow, quality-check and report VDLC Picture Book runs on GitHub Actions, where a storyboard sketch becomes a script, consistent scene pictures (or a free sketch draft), a character kit, comic-style illustrations, a book PDF and a silent animatic, with an author-question loop. Cartoons: turn a finished book into a film with a narrator, talking characters, sounds and captions, after the author has read the added lines. Shows: start, follow and report episodes of a daily cartoon stand-up show, or pick another of the day's stories. Also checks a studio repository's setup for each and lists what only you can do."
+      "description": "Films: start, follow, quality-check and report VDLC Picture Book runs on GitHub Actions, where a storyboard sketch becomes a script, consistent scene pictures (or a free sketch draft), a character kit, comic-style illustrations, a book PDF and a silent animatic, with an author-question loop. Cartoons: turn a finished book into a film with a narrator, talking characters, sounds and captions, after the author has read the added lines. Shows: start, follow and report episodes of a daily cartoon stand-up show, or pick another of the day's stories. Explain: turn any repository's code base into a page and two short cartoon films, one for people who don't code and one for a new developer, checked against the code and by its owner. Also checks a repository's setup for each and lists what only you can do."
     }
   ]
 }
