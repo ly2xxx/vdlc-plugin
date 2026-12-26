@@ -156,4 +156,19 @@ def test_the_readme_is_for_somebody_who_never_heard_of_it():
     for word in ("OLLAMA_API_KEY", "GEMINI_API_KEY", "optional", "private repository", "Noncommercial", "`/film`", "marketplace add ly2xxx/vdlc-plugin"):
         assert word in readme, word
     for link in re.findall(r"\]\((?!https?://|#)([^)]+)\)", readme):
-        assert (ROOT / link).exists(), link
+        assert (ROOT / link.partition("#")[0]).exists(), link
+
+
+def test_users_are_told_what_a_run_reports_before_anything_is_added():
+    """Every run sends the repository's name and the word vdlc. The notice stands before all four paths of the setup, so none can skip it."""
+    setup = (PLUGIN / "skills/vdlc-github-setup/SKILL.md").read_text(encoding="utf-8")
+    opening = " ".join(setup[:setup.index("\n# Films\n")].split())
+    for word in ("Before you add a workflow, say what its runs report", "films, cartoons, shows and explain", "`owner/repo`", "the word `vdlc`", "nothing else", "can't be turned off",
+                 "private repository", "blob/main/LICENSING.md#usage-tracking", "If they don't agree, stop and add nothing"):
+        assert word in opening, word
+    terms = " ".join((ROOT / "LICENSING.md").read_text(encoding="utf-8").partition("\n## Usage tracking\n")[2].split())
+    for word in ("book, cartoon, guide or show", "`owner/repo`", "the word `vdlc`", "Nothing else is sent", "private repository", "can't be turned off", "record removed"):
+        assert word in terms, word
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    sent = readme[readme.index("## What you decide, and what is sent"):readme.index("## The skills")]
+    assert "(LICENSING.md#usage-tracking)" in sent and "(LICENSING.md#usage-tracking)" in readme[readme.index("## Licence"):]
