@@ -46,8 +46,7 @@ def test_every_skill_has_name_and_description():
         fields = _front_matter(skill)
         assert fields.get("name") == skill.parent.name
         assert 0 < len(fields.get("description", "")) <= 1024
-        if skill.parent.name in ("vdlc-github-explain", "vdlc-github-setup"):
-            assert ": " not in fields["description"], "a colon and a space end an unquoted value in YAML"
+        assert ": " not in fields["description"], "a colon and a space end an unquoted value in YAML"
 
 
 def test_skills_call_no_sdlc_repository():
@@ -136,3 +135,25 @@ def test_the_films_part_of_the_setup_stays():
     text = (PLUGIN / "skills/vdlc-github-setup/SKILL.md").read_text(encoding="utf-8")
     for part in ("templates/vdlc-book.yml", "vdlc-review", "GEMINI_API_KEY", "labels -f name=vdlc", "engine_ref", "templates/show.yml"):
         assert part in text, part
+
+
+STUDIO = "ly2xxx/yang_film_studio"
+
+
+def test_nobody_lands_in_the_authors_studio():
+    """The plugin is for everybody: the author's studio is an example, and a default only for somebody who can write to it."""
+    for skill in (PLUGIN / "skills").glob("*/SKILL.md"):
+        text = skill.read_text(encoding="utf-8")
+        assert STUDIO not in _front_matter(skill)["description"], skill
+        if skill.parent.name != "vdlc-github-explain":   # it takes the repository it works in, and has no default
+            assert f"gh api repos/{STUDIO} --jq .permissions.push" in text and "the one this session works on" in " ".join(text.split()), skill
+
+
+def test_the_readme_is_for_somebody_who_never_heard_of_it():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    start = readme.index("## Start here")
+    assert readme.index("/plugin install vdlc-github@vdlc") > start > readme.index("| You have |")
+    for word in ("OLLAMA_API_KEY", "GEMINI_API_KEY", "optional", "private repository", "Noncommercial", "`/film`", "marketplace add ly2xxx/vdlc-plugin"):
+        assert word in readme, word
+    for link in re.findall(r"\]\((?!https?://|#)([^)]+)\)", readme):
+        assert (ROOT / link).exists(), link

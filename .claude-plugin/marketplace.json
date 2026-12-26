@@ -1,6 +1,6 @@
 {
   "name": "vdlc",
-  "description": "Claude plugins for the vdlc (video lifecycle) pipeline by ly2xxx",
+  "description": "Claude plugins by ly2xxx that turn sketches, news and code into books, cartoons and films",
   "owner": {
     "name": "ly2xxx",
     "url": "https://github.com/ly2xxx"
@@ -9,7 +9,7 @@
     {
       "name": "vdlc-github",
       "source": "./plugins/vdlc-github",
-      "description": "Films: start, follow, quality-check and report VDLC Picture Book runs on GitHub Actions, where a storyboard sketch becomes a script, consistent scene pictures (or a free sketch draft), a character kit, comic-style illustrations, a book PDF and a silent animatic, with an author-question loop. Cartoons: turn a finished book into a film with a narrator, talking characters, sounds and captions, after the author has read the added lines. Shows: start, follow and report episodes of a daily cartoon stand-up show, or pick another of the day's stories. Explain: turn any repository's code base into a page and two short cartoon films, one for people who don't code and one for a new developer, checked against the code and by its owner. Also checks a repository's setup for each and lists what only you can do."
+      "description": "Ask Claude for a picture book, a cartoon, a daily comedy show, or a film that explains your code. Explain: any repository's code becomes a page and two short cartoon films, one for people who don't code and one for a new developer, every statement checked against the code. Books: sketches or notes become an illustrated PDF. Cartoons: a finished book becomes a film with voices, sounds and captions. Shows: an invented host jokes about one news story, every day. The work runs on GitHub Actions in your own repository, and every result is a pull request for you to review. A setup skill adds what is missing and lists what only you can do. Needs an Ollama Cloud API key."
     }
   ]
 }

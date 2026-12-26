@@ -1,6 +1,6 @@
 ---
 name: vdlc-github-book
-description: Start, follow and report a VDLC Picture Book run in a films content repository (default ly2xxx/yang_film_studio), which calls the engine workflow in ly2xxx/.vdlc-films. Opens a vdlc issue or a workflow dispatch for a film folder, watches the numbered jobs, tells the user when a ✋ review gate waits, and does the quality-control step while the run waits for it: checks the story and every PDF page, fixes small text faults, draws the film's character kit once and an SVG illustration per panel, adds notes for the author and pushes book/qc.md. Reports the book PDF, the silent animatic artifact, the open author questions and the pull request, saying plainly when the run is a sketch draft, and applies the author's answers. Use for "vdlc-github-book" followed by a film, "make the picture book for 001-walter-dad", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", "quality-check the book", "answer the questions for 001-walter-dad", or to continue a run waiting at a gate.
+description: Make an illustrated picture book from a storyboard, as sketches, photos of a notebook or scene notes, with the VDLC Picture Book workflow in the user's own films repository. Starts the run, says when a review gate waits, checks every page while the run waits, fixes small text faults, draws the characters and the panels, applies the author's answers, and reports the book PDF, the silent animatic and the pull request. Works free from the sketches alone, or with Gemini pictures when there is a key. Use for "vdlc-github-book", "make the picture book of my-story", "turn my storyboard into a book", "run the vdlc pipeline", "build the book as a sketch draft", "how is my vdlc run going", "quality-check the book", "answer the questions for 002-field-snail", or to continue a run waiting at a gate. For a film of a finished book use vdlc-github-cartoon; when nothing is set up yet use vdlc-github-setup.
 ---
 
 # VDLC GitHub book
@@ -28,7 +28,10 @@ resolve → 1 · Canvas from the sketch → ✋ Review canvas → 2 · Ollama wr
 
 ## 0. Check the ground
 
-1. The repository: the user names it, else `ly2xxx/yang_film_studio`.
+1. The repository: the one the user names, else the one this session works on when it has `films/`.
+   Else the author's own studio, `ly2xxx/yang_film_studio`, but only when
+   `gh api repos/ly2xxx/yang_film_studio --jq .permissions.push` says `true`. Otherwise ask; offer
+   `vdlc-github-setup` to somebody who has no studio yet.
 2. The caller is on the default branch: `gh api repos/<repo>/contents/.github/workflows/vdlc-book.yml`.
    Call it `<wf>` = `vdlc-book.yml` below. If it isn't there but
    `.github/workflows/vdlc-github-book.yml` is (the engine repository running its own
